@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deli Dumrul</title>
+<link rel="icon" type="image/png" href="img/favicon.jpg">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Great+Vibes&display=swap" rel="stylesheet">
+    <style>
+        body { background: radial-gradient(circle, #2c3e50 0%, #000000 100%); display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; margin: 0; font-family: 'Georgia', serif; overflow: hidden; }
+        .book-wrapper { display: flex; align-items: center; justify-content: center; width: 100%; height: 620px; transition: transform 0.8s ease; }
+        .book-container { position: relative; width: 450px; height: 600px; perspective: 1500px; }
+        .paper { position: absolute; width: 100%; height: 100%; top: 0; left: 0; transform-origin: left; transition: transform 0.8s cubic-bezier(0.645, 0.045, 0.355, 1); transform-style: preserve-3d; }
+        .front, .back { position: absolute; width: 100%; height: 100%; top: 0; left: 0; backface-visibility: hidden; background: #fdf5e6; border: 1px solid #d2b48c; box-shadow: inset 5px 0 15px rgba(0,0,0,0.1), 10px 10px 20px rgba(0,0,0,0.3); padding: 40px; display: flex; flex-direction: column; justify-content: center; }
+        .back { transform: rotateY(180deg); border-radius: 15px 0 0 15px; }
+        .front { border-radius: 0 15px 15px 0; z-index: 2; }
+        .cover-page { padding: 0 !important; position: relative; overflow: hidden; justify-content: center; align-items: center; }
+        .cover-img { width: 100%; height: 100%; object-fit: cover; position: absolute; }
+        .cover-overlay { position: absolute; width: 100%; height: 100%; background: rgba(0,0,0,0.25); display: flex; justify-content: center; align-items: flex-start; padding-top: 450px; }
+        .cover-title { font-family: 'Great Vibes', cursive; font-size: 5rem; color: #fff; text-shadow: 3px 3px 10px rgba(0,0,0,0.8); }
+        .flipped { transform: rotateY(-180deg); }
+        p { font-size: 1.05rem; line-height: 1.7; text-align: justify; color: #3e2723; margin: 0; }
+        .page-num { position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); font-weight: bold; color: #a1887f; font-size: 0.9rem; }
+        .btn-nav { margin-top: 30px; display: flex; gap: 20px; z-index: 100; }
+        .btn-custom { border-radius: 30px; padding: 12px 35px; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+   <a href="lise.html" class="btn btn-outline-light position-absolute top-0 start-0 m-4">← Geri Dön</a>
+    <div class="book-wrapper" id="wrapper">
+        <div class="book-container">
+            
+            <div id="p1" class="paper" style="z-index: 8;">
+                <div class="front cover-page">
+                    <img src="img/deli-dumrul.jpg" class="cover-img">
+                    <div class="cover-overlay"><h1 class="cover-title">Deli Dumrul</h1></div>
+                </div>
+                <div class="back">
+                    <p>Oğuz ülkesinde Deli Dumrul adında kuvvetli bir yiğit varmış. Yalnız kuvvetini iş güçte değil, nerede bir adam görse onda sınarmış. Başlıya baş eğdirmedikçe, dizliye diz çöktürmedikçe rahat etmezmiş. Sürekli nam ve şan peşinde koştuğu için önüne gelene benlik satar, meydan okurmuş.</p>
+                    <div class="page-num">1</div>
+                </div>
+            </div>
+
+            <div id="p2" class="paper" style="z-index: 7;">
+                <div class="front">
+                    <p>“Benden daha deli, benden daha kuvvetli varsa çıkıp gelsin; şuracıkta boyunun ölçüsünü alıvereyim” dermiş. İşi deliliğe vuran Deli Dumrul’un o civarda kavga etmediği kimse kalmamış. Artık bunun huyunu suyunu bilenler yollarını değiştirmeye başlamışlar.</p>
+                    <div class="page-num">2</div>
+                </div>
+                <div class="back">
+                    <p>Gün gelmiş, Deli Dumrul kavga edecek kimse bulamaz olmuş. Bunun üzerine; gidip altı yol ağzına, kuru çay üzerine bir köprü yaptırayım; nasılsa kimse geçmez, ben de bunu kavga sebebi sayar geleni geçeni alt ederim diye düşünmüş. Sırat köprüsü gibi bir köprü yaptırmış.</p>
+                    <div class="page-num">3</div>
+                </div>
+            </div>
+
+            <div id="p3" class="paper" style="z-index: 6;">
+                <div class="front">
+                    <p>Geçenden 33 akçe, geçmeyenden döve döve 40 akçe alır olmuş. Bir gün köprünün yakınına bir oba konmuş. Obadan feryatlar yükselmeye başlamış; kimi “oğul” diye bağrını dövüyor, kimi “kardeş” diye saçını yoluyormuş. Bu feryatlar Deli Dumrul’un kulağına kadar varmış.</p>
+                    <div class="page-num">4</div>
+                </div>
+                <div class="back">
+                    <p>Deli Dumrul obanın başında bitip; “Bire densizler! Kanınıza mı susadınız? Ne diye bağırır durursunuz, beni uykumdan uyandırdınız?” diyerek kılıcını çekmiş. Obadakiler, iyi huylu ve temiz soylu bir yiğitlerinin öldüğünü, ona ağladıklarını söylemişler.</p>
+                    <div class="page-num">5</div>
+                </div>
+            </div>
+
+            <div id="p4" class="paper" style="z-index: 5;">
+                <div class="front">
+                    <p>Deli Dumrul; “Yiğidinizi kim öldürdü? Benden başka kim can alır burada?” diye gürlemiş. “Hakkın emriyle al kanatlı Azrail geldi, yiğidimizin canını alıp gitti” demişler. Deli Dumrul bunu duyunca Azrail’e meydan okuyarak Tanrı’ya; “Azrail’i karşıma çıkar, onu öldüreyim” diye haykırmış.</p>
+                    <div class="page-num">6</div>
+                </div>
+                <div class="back">
+                    <p>Bu sözler Allah’a hoş gelmemiş ve Azrail’e; “Var git, o delinin gözüne görün, canını al” diye emretmiş. Deli Dumrul kırk yiğidiyle yiyip içerken ansızın Azrail gelmiş. Deli Dumrul’un gözleri görmez, dizleri tutmaz olmuş; yüreği korkudan kuş gibi çırpınmış.</p>
+                    <div class="page-num">7</div>
+                </div>
+            </div>
+
+            <div id="p5" class="paper" style="z-index: 4;">
+                <div class="front">
+                    <p>Azrail kim olduğunu ve canını almaya geldiğini söyleyince Deli Dumrul sarsılmış. Azrail’e; “Tanrı’nın birliğine yoktur güman, alma canımı” diye yalvarmış. Azrail; “Bana değil, Allah’a yalvar” demiş. Deli Dumrul Allah’a yönelip; “Canımı alacaksan sen al, Azrail’e bırakma” diye yalvarmış.</p>
+                    <div class="page-num">8</div>
+                </div>
+                <div class="back">
+                    <p>Bu yakarış Allah’a hoş gelmiş ve; “Canının yerine can bulsun, onu affedeyim” diye nida eylemiş. Deli Dumrul hemen babasının yanına gitmiş ve durumu anlatıp canını istemiş. Babası; “Dünya şirin, can tatlı; canıma kıyamam” diyerek reddetmiş ve onu anasına yollamış.</p>
+                    <div class="page-num">9</div>
+                </div>
+            </div>
+
+            <div id="p6" class="paper" style="z-index: 3;">
+                <div class="front">
+                    <p>Anası da aynı şekilde; “Canıma kıyamam, bunu böyle bil” diyerek Deli Dumrul’un isteğini geri çevirmiş. Deli Dumrul eli boş dönünce Azrail’e; “Bana biraz mühlet ver, helallik almak için hasretlimin ve yavrularımın yanına gideyim” demiş. Eşine durumu anlatıp helallik isteyince işler değişmiş.</p>
+                    <div class="page-num">10</div>
+                </div>
+                <div class="back">
+                    <p>Eşi; “Senin yerine benim canım kurban olsun” diyerek kendi canını vermeye razı olmuş. Deli Dumrul eşinin bu fedakarlığı karşısında tekrar Allah’a yalvarmış: “Alacaksan ikimizin canını birlikte al, almayacaksan ikimizi birlikte bırak”. Allah bu samimi yakarış üzerine Azrail’e emir vermiş.</p>
+                    <div class="page-num">11</div>
+                </div>
+            </div>
+
+             <div id="p7" class="paper" style="z-index: 2;">
+                <div class="front">
+                    <p>“O kulumun canını bağışladım, üstüne 140 yıl ömür verdim; git babasıyla anasının canını al” demiş. Azrail ana ve babasının canını almış; Deli Dumrul ise eşiyle birlikte 140 yıl daha yaşamış. Dede Korkut gelip boy boylamış, Deli Dumrul’un hikayesini ozanlara miras bırakmış.</p>
+                    <div class="page-num">12</div>
+                </div>
+                <div class="back">
+                    <p>Bu destan, vefanın ve gerçek sevginin gücünü tüm Oğuz iline kanıtlamış. Deli Dumrul ve helallisi uzun yıllar mutlulukla yaşamışlar. Hikayemiz burada sona ermiş. Hanım hey!</p>
+                    <div class="page-num">13</div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="btn-nav">
+        <button class="btn btn-light btn-custom shadow" id="prevBtn">← Geri</button>
+        <button id="btnOku" class="btn btn-warning btn-custom shadow">🔊 Sesli Dinle</button>
+        <button class="btn btn-light btn-custom shadow" id="nextBtn">İleri →</button>
+    </div>
+
+    <audio id="sayfaSesi" src="sayfa-sesi.mp3"></audio>
+    <audio id="hikayeSes" src="deli-dumrul.mp3"></audio>
+
+    <script>
+        const wrapper = document.querySelector("#wrapper");
+        const papers = Array.from(document.querySelectorAll(".paper"));
+        const sayfaSesi = document.querySelector("#sayfaSesi");
+        const hikayeSes = document.querySelector("#hikayeSes");
+        let cur = 1;
+        const total = papers.length;
+
+        document.querySelector("#nextBtn").onclick = () => {
+            if(cur <= total) {
+                const paper = papers[cur-1];
+                paper.classList.add("flipped");
+                paper.style.zIndex = cur;
+                if(cur === 1) wrapper.style.transform = "translateX(225px)";
+                sayfaSesi.currentTime = 0;
+                sayfaSesi.play(); 
+                cur++;
+            }
+        };
+
+        document.querySelector("#prevBtn").onclick = () => {
+            if(cur > 1) {
+                cur--;
+                const paper = papers[cur-1];
+                paper.classList.remove("flipped");
+                paper.style.zIndex = total + 5 - cur;
+                if(cur === 1) wrapper.style.transform = "translateX(0px)";
+                sayfaSesi.currentTime = 0;
+                sayfaSesi.play();
+            }
+        };
+
+        document.getElementById('btnOku').onclick = () => {
+            if (hikayeSes.paused) { hikayeSes.play(); document.getElementById('btnOku').innerHTML = "⏸ Durdur"; }
+            else { hikayeSes.pause(); document.getElementById('btnOku').innerHTML = "🔊 Sesli Dinle"; }
+        };
+    </script>
+</body>
+</html>
