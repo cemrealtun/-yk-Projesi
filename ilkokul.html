@@ -1,0 +1,99 @@
+<!-- DOCUMENT TYPE AND LANGUAGE: 
+ Defining the HTML5 standard and setting the language to Turkish for browser consistency and user accessibility.-->
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <!-- RESPONSIVE DESIGN: 
+    Ensuring the website is viewed properly and completely across all browsers and devices by managing the layout viewport. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- STRUCTURE AND VISIBILITY: Providing a clear and descriptive page title so the user immediately understands their location within the 4-page website structure.-->
+    <title>Öykü Bahçesi - İlkokul Grubu</title>
+    
+    <!-- EXTERNAL TECHNOLOGIES: Utilizing Bootstrap as a core technology for the project to ensure a structured and consistent user interface.-->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- CUSTOM STYLING: Implementing original CSS styles specifically for the Primary School section to avoid using ready-made templates. -->
+    <link rel="stylesheet" href="ilkokul.css">
+</head>
+<body>
+
+    <!--UI PRINCIPLE: Structure and Consistency. 
+    The header defines the entry point for the Primary School sub-page, maintaining a consistent layout with the main landing page.-->
+    <header class="header-title">
+        <!--UI PRINCIPLE: Structure and Consistency. 
+        The header defines the entry point for the Primary School sub-page, maintaining a consistent layout with the main landing page.-->
+        <h1 class="fw-bold">🌈 Sihirli İlkokul Öyküleri</h1>
+        <p class="fs-5">Türk edebiyatının usta kalemlerinden renkli maceralara hazır mısın?</p>
+        
+        <div class="container text-center mt-4">
+            <!-- DESIGN PART: Simplicity and Focus.
+            Centering the primary interaction button to minimize cognitive load for young students while gathering requirements for ease of use.-->
+            <button id="btnAnons" class="btn btn-anons shadow-sm fw-bold px-4 py-2" style="border-radius: 50px; font-size: 1.1rem;" 
+                    aria-label="Sayfayı sesli dinlemek için tıklayın">
+                🔊 Öyküleri Dinle
+                <!--AFFORDANCE AND ACCESSIBILITY: The speaker icon provides a clear visual cue for interaction, and the aria-label ensures support for users with physical or reading limitations.-->
+            </button>
+        </div>
+    </header>
+
+    <!-- STRUCTURE AND SIMPLICITY: Organizing the story selection in a centered grid to reduce cognitive load for young users and maintain a clean layout.-->
+   <main class="container my-5">
+        
+    <!-- CONSISTENCY: Using a responsive grid system to ensure the interface remains uniform and functional across different screen sizes and browsers.-->
+        <div class="row g-4 justify-content-center">
+            
+            <div class="col-md-4 d-flex">
+                <!--AFFORDANCE AND VISIBILITY: Using high-quality book covers as interactive cards to clearly indicate they are clickable elements for children.-->
+                <a href="sevdali-bulut.html" class="story-card shadow-sm w-100">
+                    <!-- ACCESSIBILITY: Implementing descriptive ALT tags for each story cover to support screen readers for users with visual impairments.-->
+                    <img src="sevdali-bulut.jpg" alt="Sevdalı Bulut - Nâzım Hikmet" class="story-img">
+                </a>
+            </div>
+
+            <div class="col-md-4 d-flex">
+                <a href="sercekus.html" class="story-card shadow-sm w-100">
+                    <img src="sercekus.jpg" alt="Serçekuş - Cahit Zarifoğlu" class="story-img">
+                </a>
+            </div>
+
+            <div class="col-md-4 d-flex">
+                <a href="nartanesi.html" class="story-card shadow-sm w-100">
+                    <img src="nartanesi.jpg" alt="Gündüzü Kaybolan Kuş - Halikarnas Balıkçısı" class="story-img">
+                </a>
+            </div>
+
+        </div> <div class="text-center mt-5 mb-5">
+            <a href="index.html" class="btn btn-secondary px-5 py-2 shadow-sm" style="border-radius: 50px; font-size: 1.05rem; background-color: #6c757d; border: none;">
+            <!--TOLERANCE AND NAVIGATION: Providing a prominent return button to ensure users can easily navigate back to the main page if they make an error.-->
+                ← Ana Sayfaya Dön 
+            </a>
+        </div>
+
+    </main>
+    <!-- GROUP IDENTIFICATION AND COPYRIGHT: Displaying the project group information and legal status as required by the documentation standards.-->
+    <footer class="text-center mt-5 p-4 text-muted">
+        <small>© 2026 Öykü Bahçesi Grubu - İlkokul Bölümü</small>
+    </footer>
+
+    <!--EXTERNAL TECHNOLOGIES: Integrating mandatory JavaScript libraries to ensure the interface functions properly across all web browsers.-->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        //JAVASCRIPT INTERACTION STYLES: Implementing the logic for interactive elements to fulfill the requirements of the UI design phase.
+    const btn = document.getElementById('btnAnons'); //GRAPHICAL INTERFACE CONTROLS: Selecting and defining specific UI controls, such as buttons, to link them with interactive actions.
+    btn.addEventListener('click', () => {
+        //TOLERANCE PRINCIPLE: Implementing an error-prevention mechanism that stops previous audio to prevent overlapping, ensuring a smooth user experience.
+        window.speechSynthesis.cancel();
+        //VISIBILITY AND USER NEEDS: Providing a clear verbal description of the page content to guide the primary school students and users with specific needs.
+        const metin = "Sihirli ilkokul öyküleri sayfasına hoş geldin! Burada senin için değerli Türk yazarlarından üç harika öykümüz var: Nâzım Hikmet'ten Sevdalı Bulut, Cahit Zarifoğlu'ndan Serçekuş ve Ziya Gökalp'ten Nar Tanesi. Okumak istediğin kitabın kapağına tıklayabilirsin.";
+        //FEEDBACK PRINCIPLE: Executing the final audio response to provide immediate feedback to the user after their interaction with the button.
+        const konusma = new SpeechSynthesisUtterance(metin);
+        konusma.lang = 'tr-TR';
+        konusma.pitch = 1.3; 
+        konusma.rate = 0.9;
+        window.speechSynthesis.speak(konusma);
+    });
+    </script>
+</body>
+</html>

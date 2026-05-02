@@ -1,126 +1,270 @@
 <!DOCTYPE html>
 <html lang="tr">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Boğaç Han </title>
-<link rel="icon" type="image/png" href="img/favicon.jpg">
+    <link rel="icon" type="image/png" href="img/favicon.jpg">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Great+Vibes&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Great+Vibes&display=swap"
+        rel="stylesheet">
     <style>
-        body { background: radial-gradient(circle, #2c3e50 0%, #000000 100%); display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; margin: 0; font-family: 'Georgia', serif; overflow: hidden; }
-        .book-wrapper { display: flex; align-items: center; justify-content: center; width: 100%; height: 620px; transition: transform 0.8s ease; }
-        .book-container { position: relative; width: 450px; height: 600px; perspective: 1500px; }
-        .paper { position: absolute; width: 100%; height: 100%; top: 0; left: 0; transform-origin: left; transition: transform 0.8s cubic-bezier(0.645, 0.045, 0.355, 1); transform-style: preserve-3d; }
-        
-        .front, .back { 
-            position: absolute; width: 100%; height: 100%; top: 0; left: 0; 
-            backface-visibility: hidden; background: #fdf5e6; border: 1px solid #d2b48c; 
-            box-shadow: inset 5px 0 15px rgba(0,0,0,0.1), 10px 10px 20px rgba(0,0,0,0.3); 
-            padding: 40px; display: flex; flex-direction: column; 
-            justify-content: center; /* DİKEYDE ORTALAMA */
+        body {/* Setting the dark background and centering the book on screen */
+            background: radial-gradient(circle, #2c3e50 0%, #000000 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            font-family: 'Georgia', serif;
+            overflow: hidden;
         }
 
-        .back { transform: rotateY(180deg); border-radius: 15px 0 0 15px; }
-        .front { border-radius: 0 15px 15px 0; z-index: 2; }
-        .cover-page { padding: 0 !important; position: relative; overflow: hidden; justify-content: center; align-items: center; }
-        .cover-img { width: 100%; height: 100%; object-fit: cover; position: absolute; }
-        .cover-overlay { position: absolute; width: 100%; height: 100%; background: rgba(0,0,0,0.25); display: flex; justify-content: center; align-items: center; }
-        .cover-title { font-family: 'Great Vibes', cursive; font-size: 5rem; color: #fff; text-shadow: 3px 3px 10px rgba(0,0,0,0.8); }
-        .flipped { transform: rotateY(-180deg); }
-
-        p { 
-            font-size: 1.05rem; 
-            line-height: 1.8; /* SATIR ARASI GENİŞLETİLDİ */
-            text-align: justify; 
-            color: #3e2723; 
-            margin: 0; 
+        .book-wrapper {/* Main wrapper to handle the movement of the book */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 620px;
+            transition: transform 0.8s ease;
         }
-        
-        .page-num { position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); font-weight: bold; color: #a1887f; font-size: 0.9rem; }
-        .btn-nav { margin-top: 30px; display: flex; gap: 20px; z-index: 100; }
-        .btn-custom { border-radius: 30px; padding: 12px 35px; font-weight: bold; }
+
+        .book-container {/* Creating the 3D space for the book */
+            position: relative;
+            width: 450px;
+            height: 600px;
+            perspective: 1500px;
+        }
+
+        .paper {/* Styling for individual papers and their flip hinge */
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            transform-origin: left;
+            transition: transform 0.8s cubic-bezier(0.645, 0.045, 0.355, 1);
+            transform-style: preserve-3d;
+        }
+        /* General look for front and back of the pages */
+        .front,
+        .back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            backface-visibility: hidden;
+            background: #fdf5e6;
+            border: 1px solid #d2b48c;
+            box-shadow: inset 5px 0 15px rgba(0, 0, 0, 0.1), 10px 10px 20px rgba(0, 0, 0, 0.3);
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .back {/* Initial state for the back of the page */
+            transform: rotateY(180deg);
+            border-radius: 15px 0 0 15px;
+        }
+
+        .front {
+            border-radius: 0 15px 15px 0;
+            z-index: 2;
+        }
+
+        .cover-page {/* Styling the book cover */
+            padding: 0 !important;
+            position: relative;
+            overflow: hidden;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .cover-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            position: absolute;
+        }
+
+        .cover-overlay {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.25);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .cover-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: 5rem;
+            color: #fff;
+            text-shadow: 3px 3px 10px rgba(0, 0, 0, 0.8);
+        }
+
+        .flipped {/* The 'flipped' class triggers the rotation animation */
+            transform: rotateY(-180deg);
+        }
+
+        p {
+            font-size: 1.05rem;
+            line-height: 1.8;
+            
+            text-align: justify;
+            color: #3e2723;
+            margin: 0;
+        }
+
+        .page-num {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-weight: bold;
+            color: #a1887f;
+            font-size: 0.9rem;
+        }
+
+        .btn-nav {
+            margin-top: 30px;
+            display: flex;
+            gap: 20px;
+            z-index: 100;
+        }
+
+        .btn-custom {
+            border-radius: 30px;
+            padding: 12px 35px;
+            font-weight: bold;
+        }
     </style>
 </head>
+
 <body>
 
     <a href="lise.html" class="btn btn-outline-light position-absolute top-0 start-0 m-4">← Geri Dön</a>
     <div class="book-wrapper" id="wrapper">
         <div class="book-container">
-            
+
             <div id="p1" class="paper" style="z-index: 8;">
                 <div class="front cover-page">
                     <img src="img/bogac-han.jpg" class="cover-img">
-                    <div class="cover-overlay"><h1 class="cover-title">Boğaç Han</h1></div>
+                    <div class="cover-overlay">
+                        <h1 class="cover-title">Boğaç Han</h1>
+                    </div>
                 </div>
                 <div class="back">
-                    <p>Dirse Han oğlu Boğaç Han. Oğuz ülkesinin Bayındır adında bir hanı varmış. Bayındır Han attan aygır, deveden buğra, koyundan koç kestirirmiş. Erkek cinsi besili mallardan birer sürü kırdırırmış. Büyük kazanlarla yemekler pişirtirmiş. Geniş ağızlı tencerelerle pilavlar döktürürmüş. Yağlı yoğurtlardan ayranlar yaydırırmış.</p>
+                    <p>Dirse Han oğlu Boğaç Han. Oğuz ülkesinin Bayındır adında bir hanı varmış. Bayındır Han attan
+                        aygır, deveden buğra, koyundan koç kestirirmiş. Erkek cinsi besili mallardan birer sürü
+                        kırdırırmış. Büyük kazanlarla yemekler pişirtirmiş. Geniş ağızlı tencerelerle pilavlar
+                        döktürürmüş. Yağlı yoğurtlardan ayranlar yaydırırmış.</p>
                     <div class="page-num">1</div>
                 </div>
             </div>
 
             <div id="p2" class="paper" style="z-index: 7;">
                 <div class="front">
-                    <p>Semiz kısraklardan kımızlar sağdırırmış. Soğuk şerbetler hazırlatırmış. Yılda bir kez Oğuz beylerine büyük toy verirmiş. Bayındır Han, yeme içme faslından sonra itina ile besletmiş olduğu azgın boğasıyla kızgın buğrasını ak meydana çıkartır, dövüştürürmüş. Boğa ile buğranın dövüşünü beyleriyle seyreder, eğlenirmiş.</p>
+                    <p>Semiz kısraklardan kımızlar sağdırırmış. Soğuk şerbetler hazırlatırmış. Yılda bir kez Oğuz
+                        beylerine büyük toy verirmiş. Bayındır Han, yeme içme faslından sonra itina ile besletmiş olduğu
+                        azgın boğasıyla kızgın buğrasını ak meydana çıkartır, dövüştürürmüş. Boğa ile buğranın dövüşünü
+                        beyleriyle seyreder, eğlenirmiş.</p>
                     <div class="page-num">2</div>
                 </div>
                 <div class="back">
-                    <p>Bayındır Han, günlerden bir gün yine toy vermiş. Hanlık otağını ak meydana diktirmiş. Önüne ala sayvanlardan gölgelikler çektirmiş. İçini ipek halılarla döşetmiş. Bir yere ak otağ, bir yere kızıl otağ, bir yere kara otağ kurdurmuş. Ak otağ ile kızıl otağın içini dışını bir güzel donatmış. Her tarafını pırıl pırıl ettirmiş.</p>
+                    <p>Bayındır Han, günlerden bir gün yine toy vermiş. Hanlık otağını ak meydana diktirmiş. Önüne ala
+                        sayvanlardan gölgelikler çektirmiş. İçini ipek halılarla döşetmiş. Bir yere ak otağ, bir yere
+                        kızıl otağ, bir yere kara otağ kurdurmuş. Ak otağ ile kızıl otağın içini dışını bir güzel
+                        donatmış. Her tarafını pırıl pırıl ettirmiş.</p>
                     <div class="page-num">3</div>
                 </div>
             </div>
 
             <div id="p3" class="paper" style="z-index: 6;">
                 <div class="front">
-                    <p>Kara otağın içine dışına ise bir süpürge bile vurdurmamış. Her yeri çer çöp, toz toprak içinde bıraktırmış. İş güç bitince de hizmetkarlarına emir vermiş: "Oğlu olanı ak otağa, kızı olanı kızıl otağa buyur edin. Döşeklerini kalın atın. Yemeklerini yağlı yerinden çıkarın. Beylerimi ağırlıklarınca ağırlayın."</p>
+                    <p>Kara otağın içine dışına ise bir süpürge bile vurdurmamış. Her yeri çer çöp, toz toprak içinde
+                        bıraktırmış. İş güç bitince de hizmetkarlarına emir vermiş: "Oğlu olanı ak otağa, kızı olanı
+                        kızıl otağa buyur edin. Döşeklerini kalın atın. Yemeklerini yağlı yerinden çıkarın. Beylerimi
+                        ağırlıklarınca ağırlayın."</p>
                     <div class="page-num">4</div>
                 </div>
                 <div class="back">
-                    <p>"Oğlu kızı olmayanı ise getirip kara otağa indirin. Altına kara keçe serin. Önüne kara koyun yahnisinden koyun. Yerse yesin, yemezse kalksın gitsin. Oğlu kızı olmayanı Allah hor görmüştür, biz de hor görürüz." Oğuz beyleri bir bir toplanmaya başlamışlar. Bayındır Han'ın hizmetkarları; oğlu olan beyleri ak otağa buyur etmişler.</p>
+                    <p>"Oğlu kızı olmayanı ise getirip kara otağa indirin. Altına kara keçe serin. Önüne kara koyun
+                        yahnisinden koyun. Yerse yesin, yemezse kalksın gitsin. Oğlu kızı olmayanı Allah hor görmüştür,
+                        biz de hor görürüz." Oğuz beyleri bir bir toplanmaya başlamışlar. Bayındır Han'ın hizmetkarları;
+                        oğlu olan beyleri ak otağa buyur etmişler.</p>
                     <div class="page-num">5</div>
                 </div>
             </div>
 
             <div id="p4" class="paper" style="z-index: 5;">
                 <div class="front">
-                    <p>Kızı olanları kızıl otağa buyur etmişler. Altlarına kalın döşekler açmışlar. Sırtlarına çifte yün yastıklar koymuşlar. Önlerine altın tepsiler, gümüş siniler içinde yağlar, ballar, kaymaklar, kavurmalar, kebaplar, pilavlar, ayranlar, kımızlar, şerbetler getirmişler. Oğlu kızı olan beylere tamı tamına kırkar hizmetkar izzet-ü ikramda bulunmuş.</p>
+                    <p>Kızı olanları kızıl otağa buyur etmişler. Altlarına kalın döşekler açmışlar. Sırtlarına çifte yün
+                        yastıklar koymuşlar. Önlerine altın tepsiler, gümüş siniler içinde yağlar, ballar, kaymaklar,
+                        kavurmalar, kebaplar, pilavlar, ayranlar, kımızlar, şerbetler getirmişler. Oğlu kızı olan
+                        beylere tamı tamına kırkar hizmetkar izzet-ü ikramda bulunmuş.</p>
                     <div class="page-num">6</div>
                 </div>
                 <div class="back">
-                    <p>Meğer Dirse Han adında bir bey varmış. Oğlu kızı yok imiş. O sabah Dirse Han, kırk yiğidi yanına alarak erkenden yola çıkmış. Az gitmiş, uz gitmiş; dere tepe düz gitmiş. Kuşluk vakti girmeden Bayındır Han'ın sohbetine yetmiş. Bayındır Han'ın hizmetkarlarından biri Dirse Han'ı avluda karşılamış. Önüne düşüp kara otağa indirmiş.</p>
+                    <p>Meğer Dirse Han adında bir bey varmış. Oğlu kızı yok imiş. O sabah Dirse Han, kırk yiğidi yanına
+                        alarak erkenden yola çıkmış. Az gitmiş, uz gitmiş; dere tepe düz gitmiş. Kuşluk vakti girmeden
+                        Bayındır Han'ın sohbetine yetmiş. Bayındır Han'ın hizmetkarlarından biri Dirse Han'ı avluda
+                        karşılamış. Önüne düşüp kara otağa indirmiş.</p>
                     <div class="page-num">7</div>
                 </div>
             </div>
 
             <div id="p5" class="paper" style="z-index: 4;">
                 <div class="front">
-                    <p>Altına kara keçe atmış. Sırtına kırk budaklı çam kütüğü dayamış. Önüne kara çanak içinde kara koyun yahnisinden bırakmış. "Bayındır Han'dan buyruk böyledir hanım!" deyip kenara çekilmiş. Dirse Han gördüğü muameleye bir anlam verememiş. Durup dururken Bayındır Han niye böyle buyursun ki diye biraz düşünmüş.</p>
+                    <p>Altına kara keçe atmış. Sırtına kırk budaklı çam kütüğü dayamış. Önüne kara çanak içinde kara
+                        koyun yahnisinden bırakmış. "Bayındır Han'dan buyruk böyledir hanım!" deyip kenara çekilmiş.
+                        Dirse Han gördüğü muameleye bir anlam verememiş. Durup dururken Bayındır Han niye böyle buyursun
+                        ki diye biraz düşünmüş.</p>
                     <div class="page-num">8</div>
                 </div>
                 <div class="back">
-                    <p>Boşa koymuş dolmamış, doluya koymuş almamış. İşin aslını astarını öğrenmek için Bayındır Han'ın hizmetkarına dönmüş: "Bire yiğidim! Bayındır Han benim ne eksiğimi, ne kusurumu gördü? Kılıcımdan mı gördü, soframdan mı?" demiş. Hizmetkar cevap vermiş: "Ulu Hanımız; oğlu kızı olmayanı Allah hor görmüştür, biz de hor görürüz dediydi hanım".</p>
+                    <p>Boşa koymuş dolmamış, doluya koymuş almamış. İşin aslını astarını öğrenmek için Bayındır Han'ın
+                        hizmetkarına dönmüş: "Bire yiğidim! Bayındır Han benim ne eksiğimi, ne kusurumu gördü?
+                        Kılıcımdan mı gördü, soframdan mı?" demiş. Hizmetkar cevap vermiş: "Ulu Hanımız; oğlu kızı
+                        olmayanı Allah hor görmüştür, biz de hor görürüz dediydi hanım".</p>
                     <div class="page-num">9</div>
                 </div>
             </div>
 
             <div id="p6" class="paper" style="z-index: 3;">
                 <div class="front">
-                    <p>Dirse Han'ın yüreğine bu sözler zehirli ok gibi saplanmış. Atına atladığı gibi evinin yolunu tutmuş. Dirse Han perişan bir halde eve gelmiş. Hanımı Gülçehre, kocasının halini görünce bir şeyler olduğunu anlamış ve ona ne olduğunu sormuş. Dirse Han, Bayındır Han'ın otağında olanları bir bir anlatmış. Gülçehre akıl vermiş:</p>
+                    <p>Dirse Han'ın yüreğine bu sözler zehirli ok gibi saplanmış. Atına atladığı gibi evinin yolunu
+                        tutmuş. Dirse Han perişan bir halde eve gelmiş. Hanımı Gülçehre, kocasının halini görünce bir
+                        şeyler olduğunu anlamış ve ona ne olduğunu sormuş. Dirse Han, Bayındır Han'ın otağında olanları
+                        bir bir anlatmış. Gülçehre akıl vermiş:</p>
                     <div class="page-num">10</div>
                 </div>
                 <div class="back">
-                    <p>"Evladı veren Allah değil mi? Sen de kalk, ala otağ diktir. Fakir fukarayı topla, sadaka dağıt, adaklar ada. Belki bir ağzı dualının duası kabul olur da Allah bize de nur topu gibi bir oğul verir" demiş. Dirse Han, hanımının sözü üzerine büyük bir ziyafet vermiş. Aç görünce doyurmuş, çıplak görünce giydirmiş. Dua eylemişler.</p>
+                    <p>"Evladı veren Allah değil mi? Sen de kalk, ala otağ diktir. Fakir fukarayı topla, sadaka dağıt,
+                        adaklar ada. Belki bir ağzı dualının duası kabul olur da Allah bize de nur topu gibi bir oğul
+                        verir" demiş. Dirse Han, hanımının sözü üzerine büyük bir ziyafet vermiş. Aç görünce doyurmuş,
+                        çıplak görünce giydirmiş. Dua eylemişler.</p>
                     <div class="page-num">11</div>
                 </div>
             </div>
 
-             <div id="p7" class="paper" style="z-index: 2;">
+            <div id="p7" class="paper" style="z-index: 2;">
                 <div class="front">
-                    <p>Nur topu gibi bir oğlan doğmuş. Oğlan 15 yaşına gelmiş. Bir gün Bayındır Han'ın azgın boğası koyuverilmiş. Meydanda tek başına Dirse Han'ın oğlu kalmış. Boğa oğlana saldırmış ancak oğlan elindeki kara taşla boğanın alnına öyle bir vurmuş ki boğa yere yıkılmış. Oğlan yumruğunu boğanın alnına dayayarak onu haklamış.</p>
+                    <p>Nur topu gibi bir oğlan doğmuş. Oğlan 15 yaşına gelmiş. Bir gün Bayındır Han'ın azgın boğası
+                        koyuverilmiş. Meydanda tek başına Dirse Han'ın oğlu kalmış. Boğa oğlana saldırmış ancak oğlan
+                        elindeki kara taşla boğanın alnına öyle bir vurmuş ki boğa yere yıkılmış. Oğlan yumruğunu
+                        boğanın alnına dayayarak onu haklamış.</p>
                     <div class="page-num">12</div>
                 </div>
                 <div class="back">
-                    <p>Dede Korkut gelerek oğlanın adını koymuş: "Hey Dirse Han! Senin oğlun Bayındır Han'ın azgın boğasını öldürdü. Cümle alem oğlunun yiğitliğini gözleriyle gördü. Bu oğlan artık ad almayı hak etti. Oğlunun adı bundan sonra Boğaç olsun. Adını ben verdim, yaşını Allah versin."</p>
+                    <p>Dede Korkut gelerek oğlanın adını koymuş: "Hey Dirse Han! Senin oğlun Bayındır Han'ın azgın
+                        boğasını öldürdü. Cümle alem oğlunun yiğitliğini gözleriyle gördü. Bu oğlan artık ad almayı hak
+                        etti. Oğlunun adı bundan sonra Boğaç olsun. Adını ben verdim, yaşını Allah versin."</p>
                     <div class="page-num">13</div>
                 </div>
             </div>
@@ -137,42 +281,43 @@
     <audio id="sayfaSesi" src="sayfa-sesi.mp3"></audio>
     <audio id="hikayeSes" src="bogac-han.mp3"></audio>
 
-    <script>
+    <script>// Variables for the book structure and audio files
         const wrapper = document.querySelector("#wrapper");
         const papers = Array.from(document.querySelectorAll(".paper"));
         const sayfaSesi = document.querySelector("#sayfaSesi");
         const hikayeSes = document.querySelector("#hikayeSes");
-        let cur = 1;
+        let cur = 1;// Current page tracker
         const total = papers.length;
 
-        document.querySelector("#nextBtn").onclick = () => {
-            if(cur <= total) {
-                const paper = papers[cur-1];
+        document.querySelector("#nextBtn").onclick = () => {// Logic for turning the page forward (Next button)
+            if (cur <= total) {
+                const paper = papers[cur - 1];
                 paper.classList.add("flipped");
                 paper.style.zIndex = cur;
-                if(cur === 1) wrapper.style.transform = "translateX(225px)";
+                if (cur === 1) wrapper.style.transform = "translateX(225px)";/* Move book to the right when opened for better centering */
                 sayfaSesi.currentTime = 0;
-                sayfaSesi.play(); 
+                sayfaSesi.play();
                 cur++;
             }
         };
 
-        document.querySelector("#prevBtn").onclick = () => {
-            if(cur > 1) {
+        document.querySelector("#prevBtn").onclick = () => {// Logic for turning the page back (Previous button)
+            if (cur > 1) {
                 cur--;
-                const paper = papers[cur-1];
+                const paper = papers[cur - 1];
                 paper.classList.remove("flipped");
-                paper.style.zIndex = total + 5 - cur;
-                if(cur === 1) wrapper.style.transform = "translateX(0px)";
+                paper.style.zIndex = total + 5 - cur;/* Adjust z-index so the returning page stays on top */
+                if (cur === 1) wrapper.style.transform = "translateX(0px)";
                 sayfaSesi.currentTime = 0;
                 sayfaSesi.play();
             }
         };
 
-        document.getElementById('btnOku').onclick = () => {
+        document.getElementById('btnOku').onclick = () => {// Audio button: Play or Pause the story narration
             if (hikayeSes.paused) { hikayeSes.play(); document.getElementById('btnOku').innerHTML = "⏸ Durdur"; }
             else { hikayeSes.pause(); document.getElementById('btnOku').innerHTML = "🔊 Sesli Dinle"; }
         };
     </script>
 </body>
+
 </html>

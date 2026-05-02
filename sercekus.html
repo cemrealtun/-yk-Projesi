@@ -1,0 +1,295 @@
+<!-- DOCUMENT TYPE AND LANGUAGE: 
+ Defining the HTML5 standard and setting the language to Turkish for browser consistency and user accessibility.-->
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Serçekuş - Masal Kitabı</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+    /* UI PRINCIPLE: Simplicity and Consistency. 
+       Using a consistent color palette (#d7ccc8) to create a focused and calm reading environment. 
+    */
+    body {
+        background-color: #d7ccc8; 
+        font-family: 'Segoe UI', Tahoma, sans-serif;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        min-height: 100vh;
+    }
+
+    /* UI PRINCIPLE: Structure. 
+       Organizing the top-level navigation to ensure proper visibility and easy access.
+    */
+    .top-bar {
+        width: 100%;
+        padding: 20px;
+    }
+
+    /* CONCEPTUAL DESIGN: Metaphorical UI. 
+       The container mimics a physical book to help users understand the domain immediately. 
+       Darker spine color (#5d4037) chosen for visual variety across the story pages. 
+    */
+    .book-container {
+        background-color: #fdfbf7;
+        width: 90%;
+        max-width: 650px;
+        min-height: 600px;
+        margin: 0 auto 40px auto;
+        border-radius: 5px 25px 25px 5px;
+        box-shadow: -8px 0 15px rgba(0,0,0,0.15), 15px 15px 30px rgba(0,0,0,0.2);
+        border-left: 12px solid #5d4037; 
+        padding: 50px 40px 30px 50px;
+        position: relative;
+        display: flex;
+        flex-direction: column;
+    }
+
+    /* VISIBILITY & STATE MANAGEMENT: 
+       Controlling the display of content pages to prevent information overload.
+    */
+    .page {
+        display: none;
+        animation: fadeIn 0.6s ease-in-out;
+        flex-grow: 1;
+    }
+
+    .page.active {
+        display: block;
+    }
+
+    /* UI PRINCIPLE: Feedback. 
+       The fadeIn animation provides a visual confirmation during page transitions (the human-action cycle).
+    */
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateX(10px); }
+        to { opacity: 1; transform: translateX(0); }
+    }
+
+    /* VISIBILITY: 
+       Ensuring clear visual recognition of the story's theme through the cover image. 
+    */
+    .cover-img {
+        width: 100%;
+        height: 350px;
+        object-fit: cover;
+        border-radius: 10px;
+        margin-bottom: 20px;
+    }
+
+    /* UI PRINCIPLE: Simplicity & Readability. 
+       Applying user-centered typography to ensure the text is legible and comfortable to read.
+    */
+    .story-text {
+        font-family: 'Kalam', cursive;
+        font-size: 1.6rem;
+        line-height: 1.7;
+        color: #2c3e50;
+    }
+
+    /* UI PRINCIPLE: Structure. 
+       Grouping the navigation controls at the bottom to maintain a clear hierarchical layout.
+    */
+    .book-controls {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: auto;
+        border-top: 2px dashed #bcaaa4;
+        padding-top: 20px;
+    }
+
+    /* AFFORDANCE & INTERACTION: 
+       Buttons are clearly defined to signal their interactive capability to the user.
+    */
+    .btn-page {
+        background-color: #5d4037;
+        color: white;
+        border-radius: 20px;
+        border: none;
+        padding: 8px 18px;
+        font-weight: bold;
+    }
+
+    /* UI PRINCIPLE: Tolerance and Feedback. 
+       Disabling the control button provides feedback that the boundary of the content has been reached.
+    */
+    .btn-page:disabled {
+        background-color: #ccc;
+    }
+
+    /* VISIBILITY: 
+       Keeping the user informed about their current progress within the 4-page structure.
+    */
+    .page-number {
+        font-family: 'Kalam', cursive;
+        font-size: 1.2rem;
+        color: #7f8c8d;
+    }
+
+    /* ACCESSIBILITY: Physical Limitations. 
+       High-contrast audio support button for users with visual impairments or reading difficulties.
+    */
+    .btn-listen {
+        background-color: #ff9800;
+        border: none;
+        border-radius: 20px;
+        color: white;
+        font-weight: bold;
+    }
+</style>
+</head>
+<body>
+    <!-- UI PRINCIPLE: Consistency. 
+     The navigation bar follows a standardized layout used across all story pages to ensure a predictable user experience.-->
+    <div class="top-bar container d-flex justify-content-between align-items-center mt-3">
+        <a href="ilkokul.html" class="btn btn-secondary px-4 py-2" style="border-radius: 50px;">
+            ← Öykü Bahçesi
+        </a>
+        <!-- ACCESSIBILITY: Addressing physical limitations by providing a narration feature, ensuring the content is accessible to users with visual impairments.-->
+        <button id="btnOku" class="btn btn-listen px-4 py-2 shadow-sm">
+            🔊 Masalı Dinle
+        </button>
+    </div>
+
+    <div class="book-container">
+        
+        <!-- UI PRINCIPLE: Visibility and Domain Understanding. 
+        Clearly displaying the title and cover image to help the user identify the content and context immediately.-->
+        <div class="page active" id="page-0">
+            <h1 class="text-center" style="font-family: 'Kalam', cursive; color: #2e7d32; font-weight: bold; font-size: 3rem;">Serçekuş</h1>
+            <p class="text-center text-muted" style="font-family: 'Kalam', cursive; font-size: 1.5rem;">Cahit Zarifoğlu</p>
+            <img src="sercekus.jpg" alt="Serçekuş Kapağı" class="cover-img mt-2">
+            <div class="text-center mt-4 story-text">
+                <p style="color: #7f8c8d;">Sayfayı çevirerek maceraya başla...</p>
+            </div>
+        </div>
+
+        <div class="page" id="page-1">
+            <!-- UI PRINCIPLE: Simplicity and Structure. 
+            Breaking the narrative into manageable sections to reduce cognitive load for the primary school target audience.-->
+            <div class="story-text">
+                <p>Evvel zaman içinde, kalbur saman içinde... Gökyüzünün en yüksek yerlerinde süzülen, kanatları gümüş gibi parlayan minicik bir Serçekuş varmış.</p>
+                <p>Bu Serçekuş öyle sıradan bir kuş değilmiş. O, özgürlüğüne çok düşkün, kalbi iyilikle dolu ve çok akıllıymış. Dağların tepesinde yaşar, rüzgarla yarışırmış.</p>
+            </div>
+        </div>
+
+        <div class="page" id="page-2">
+             <!-- UI PRINCIPLE: Simplicity and Structure. 
+            Breaking the narrative into manageable sections to reduce cognitive load for the primary school target audience.-->
+            <div class="story-text">
+                <p>Günün birinde, ülkenin Padişahı bu güzel kuşu duyup onu sarayına getirmek istemiş. "Bu kuş benim altın kafesimde durmalı, sadece bana şarkı söylemeli" demiş.</p>
+                <p>Padişahın adamları ormana tuzaklar kurmuşlar. Ama Serçekuş o kadar zekiymiş ki hiçbir tuzağa düşmemiş. Padişaha haber göndermiş: "Altın kafes benim için hapis demektir," demiş.</p>
+            </div>
+        </div>
+
+        <div class="page" id="page-3">
+             <!-- UI PRINCIPLE: Simplicity and Structure. 
+             Breaking the narrative into manageable sections to reduce cognitive load for the primary school target audience.-->
+            <div class="story-text">
+                <p>Padişah sonunda hatasını anlamış. Bir kuşun en güzel şarkısını ancak gökyüzünde, özgürken söyleyebileceğini fark etmiş.</p>
+                <p>O günden sonra Padişah sarayındaki bütün kafesleri açmış. Serçekuş ise her bahar sarayın bahçesine gelmiş, en güzel şarkılarını özgürce tüm çocuklar için söylemiş.</p>
+            </div>
+        </div>
+
+        <!-- AFFORDANCE AND FEEDBACK: 
+        Navigation controls are clearly defined to signal their interactive capability and provide status updates on page transitions.-->
+        <div class="book-controls">
+            <button id="btnPrev" class="btn-page" disabled>← Geri</button>
+            <!-- UI PRINCIPLE: 
+            Visibility. Providing real-time feedback of the user's current position within the 4-page structure of the story.-->
+            <span id="pageIndicator" class="page-number">Kapak</span>
+            <button id="btnNext" class="btn-page">İleri →</button>
+        </div>
+
+    </div>
+
+    <script>
+    // UI STATE MANAGEMENT: Initializing variables to track navigation within the narrative structure.
+    var suAnkiSayfa = 0;
+    var toplamSayfa = 3; 
+    
+    // GRAPHICAL INTERFACE CONTROLS: Linking HTML elements to JavaScript for interactive behavior.
+    var btnGeri = document.getElementById('btnPrev');
+    var btnIleri = document.getElementById('btnNext');
+    var gosterge = document.getElementById('pageIndicator');
+
+    // UI PRINCIPLE - CONSISTENCY & STRUCTURE: Managing content transitions to maintain a uniform layout.
+    function sayfayiGuncelle() {
+        var sayfalar = document.getElementsByClassName('page');
+        
+        // VISIBILITY: Resetting the visibility state of all pages to focus on a single task.
+        for (var i = 0; i < sayfalar.length; i++) {
+            sayfalar[i].classList.remove('active');
+        }
+        
+        // FEEDBACK: Providing immediate visual confirmation of the page change.
+        document.getElementById('page-' + suAnkiSayfa).classList.add('active');
+
+        // UI PRINCIPLE - TOLERANCE: Preventing user errors by disabling controls at navigation boundaries.
+        btnGeri.disabled = (suAnkiSayfa === 0);
+        btnIleri.disabled = (suAnkiSayfa === toplamSayfa);
+
+        // VISIBILITY & SYSTEM STATUS: Keeping the user informed about their current progress.
+        if(suAnkiSayfa === 0) {
+            gosterge.innerText = "Kapak";
+        } else {
+            gosterge.innerText = "Sayfa " + suAnkiSayfa;
+        }
+    }
+
+    // INTERACTION STYLE: Managing the forward movement through the story's sequence.
+    btnIleri.onclick = function() {
+        if(suAnkiSayfa < toplamSayfa) {
+            suAnkiSayfa++;
+            sayfayiGuncelle();
+        }
+    };
+
+    // INTERACTION STYLE: Enabling backward navigation to allow user exploration and error correction.
+    btnGeri.onclick = function() {
+        if(suAnkiSayfa > 0) {
+            suAnkiSayfa--;
+            sayfayiGuncelle();
+        }
+    };
+
+    // ACCESSIBILITY & PHYSICAL LIMITATIONS: Implementing audio support for users with visual or reading needs.
+    var btnOku = document.getElementById('btnOku');
+    var okumaModu = false;
+    var masalMetni = "Serçekuş. Cahit Zarifoğlu. Evvel zaman içinde, kalbur saman içinde... Gökyüzünün en yüksek yerlerinde süzülen, kanatları gümüş gibi parlayan minicik bir Serçekuş varmış. Bu Serçekuş özgürlüğüne çok düşkün, kalbi iyilikle dolu ve çok akıllıymış. Padişah onu altın kafese koymak istemiş ama Serçekuş, altın kafesin bir hapis olduğunu söylemiş. Padişah hatasını anlamış ve tüm kuşları serbest bırakmış. Serçekuş da her bahar ona en güzel şarkılarını özgürce söylemiş.";
+
+    btnOku.onclick = function() {
+        if (okumaModu) {
+            // TOLERANCE: Allowing the user to cancel the action at any time to manage the interaction.
+            window.speechSynthesis.cancel();
+            btnOku.innerHTML = "🔊 Masalı Dinle";
+            okumaModu = false;
+        } else {
+            // UI PRINCIPLE - FEEDBACK: Initiating audio response to the user's direct interaction.
+            var konusma = new SpeechSynthesisUtterance(masalMetni);
+            konusma.lang = 'tr-TR';
+            konusma.pitch = 1.3; 
+            
+            window.speechSynthesis.speak(konusma);
+            
+            // VISIBILITY: Updating the control label to provide clear status feedback of the current playback state.
+            btnOku.innerHTML = "⏹️ Durdur";
+            okumaModu = true;
+
+            // SYSTEM CONSISTENCY: Reverting the UI state automatically when the narration finishes.
+            konusma.onend = function() {
+                btnOku.innerHTML = "🔊 Masalı Dinle";
+                okumaModu = false;
+            };
+        }
+    };
+</script>
+</body>
+</html>

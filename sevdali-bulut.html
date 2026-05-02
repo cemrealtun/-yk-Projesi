@@ -1,0 +1,277 @@
+<!-- DOCUMENT TYPE AND LANGUAGE: 
+ Defining the HTML5 standard and setting the language to Turkish for browser consistency and user accessibility.-->
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sevdalı Bulut - Masal Kitabı</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* UI PRINCIPLE: Simplicity & Atmosphere. The neutral background color focuses the user's eye on the content. */
+        body {
+            background-color: #d7ccc8; 
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .top-bar {
+            width: 100%;
+            padding: 20px;
+            margin-bottom: 10px;
+        }
+
+        /* CONCEPTUAL DESIGN: Metaphorical UI.
+        Designing the container to mimic a physical book helps users understand the domain quickly. */
+        .book-container {
+            background-color: #fdfbf7; 
+            width: 90%;
+            max-width: 650px;
+            min-height: 600px;
+            margin: 0 auto 40px auto;
+            border-radius: 5px 25px 25px 5px; 
+            box-shadow: -8px 0 15px rgba(0,0,0,0.15), 15px 15px 30px rgba(0,0,0,0.2), inset 8px 0 20px rgba(0,0,0,0.05); 
+            border-left: 12px solid #8d6e63; 
+            padding: 50px 40px 30px 50px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* INTERACTION STYLES: State Management. Managing page visibility ensures content is presented in manageable chunks. */
+        .page {
+            display: none; 
+            animation: fadeIn 0.6s ease-in-out;
+            flex-grow: 1;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* UI PRINCIPLE: Feedback. Smooth animations provide visual feedback to the user during page transitions. */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateX(15px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .cover-img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        /* UI PRINCIPLE: Visibility & Readability. High contrast and specific font size chosen for ease of reading. */
+        .story-text {
+            font-family: 'Kalam', cursive;
+            font-size: 1.7rem; 
+            line-height: 1.8;
+            color: #2c3e50;
+            text-align: left;
+        }
+
+        .story-text p {
+            margin-bottom: 25px;
+        }
+
+        /* UI PRINCIPLE: Consistency. Aligning controls in a predictable manner across all story pages. */
+        .book-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+            border-top: 2px dashed #d1c4e9;
+            padding-top: 20px;
+        }
+
+        /* AFFORDANCE: Button styling clearly signals interactive capabilities to the user. */
+        .btn-page {
+            background-color: #8d6e63;
+            color: white;
+            border-radius: 20px;
+            border: none;
+            padding: 10px 20px;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .btn-page:hover:not(:disabled) {
+            background-color: #6d4c41;
+            transform: scale(1.05);
+        }
+
+        /* UI PRINCIPLE: Tolerance & Feedback. Disabling buttons at the end of the content prevents user errors. */
+        .btn-page:disabled {
+            background-color: #ccc;
+            cursor: not-allowed;
+            color: #888;
+        }
+
+        .page-number {
+            font-family: 'Kalam', cursive;
+            font-size: 1.3rem;
+            color: #7f8c8d;
+        }
+
+        /* ACCESSIBILITY: Brightly colored controls for secondary functions like narration, assisting diverse user needs. */
+        .btn-listen {
+            background-color: #ffc107;
+            border: none;
+            border-radius: 20px;
+            font-weight: bold;
+            color: #000;
+        }
+        
+        .btn-listen:hover {
+            background-color: #ffb300;
+        }
+    </style>
+</head>
+<body> <!-- NAVİGATİON AND CONSİSTENCY: Providing a predictable way to return to the sub-category page while maintaining a uniform layout across all story pages.-->
+    <div class="top-bar container d-flex justify-content-between align-items-center mt-3">
+        <a href="ilkokul.html" class="btn btn-secondary px-4 py-2 shadow-sm" style="border-radius: 50px;">
+            ← Öykü Bahçesi
+        </a>
+        <button id="btnOku" class="btn btn-listen px-4 py-2 shadow-sm">
+            <!-- ACCESSİBİLİTY AND PHYSİCAL LİMİTATİONS: Offering a full narration option to support users with visual impairments or reading difficulties, ensuring inclusive design.-->
+            🔊 Tüm Masalı Dinle
+        </button>
+    </div>
+
+    <div class="book-container">
+        
+        <!-- VİSİBİLİTY AND DOMAİN UNDERSTANDİNG: Displaying the title and cover image to help the user immediately identify the story and understand the domain.-->
+        <div class="page active" id="page-0">
+            <h1 class="text-center" style="font-family: 'Kalam', cursive; color: #d35400; font-weight: bold; font-size: 3rem;">Sevdalı Bulut</h1>
+            <p class="text-center text-muted" style="font-family: 'Kalam', cursive; font-size: 1.5rem;">Nâzım Hikmet</p>
+            <img src="sevdali-bulut.jpg" alt="Sevdalı Bulut Kapağı" class="cover-img mt-2">
+            <div class="text-center mt-4 story-text">
+                <p style="font-size: 1.5rem; color: #7f8c8d;">Okumaya başlamak için sayfayı çevir...</p>
+            </div>
+        </div>
+
+        <div class="page" id="page-1">
+            <!-- SİMPLİCİTY AND READABİLİTY: Structuring the narrative into short, readable paragraphs with specific typography to reduce cognitive load for young children.-->
+            <div class="story-text">
+                <p>Bir varmış, bir yokmuş... Ülkenin birinde, kocaman ve yemyeşil bir bahçenin içinde yaşayan güzeller güzeli Ayşe Kız varmış.</p>
+                <p>Ayşe Kız'ın bahçesi o kadar güzelmiş ki, içinde dünyadaki bütün çiçekler açar, ağaçların dalları meyvelerden yere değermiş.</p>
+                <p>Ayşe Kız'ın çok sevdiği iki dostu varmış: Biri ağaçların arasında neşeyle uçan akıllı bir Güvercin, diğeri ise onu hep izleyen pamuk gibi bir Bulut'muş. Bu bulut onu o kadar severmiş ki herkes ona "Sevdalı Bulut" dermiş.</p>
+            </div>
+        </div>
+
+        <div class="page" id="page-2">
+            <div class="story-text">
+                <p>Fakat bir gün, bu güzel bahçeye göz diken Kara Seyfi adında kötü kalpli bir adam çıkagelmiş.</p>
+                <p>Kara Seyfi, Ayşe Kız'ın bahçesini elinden almak, o güzelim ağaçları kesip bahçeyi kurutmak istiyormuş. Ayşe Kız çok korkmuş ve üzülmüş. Gözlerinden yaşlar dökülmüş.</p>
+                <p>Dostunun ağladığını gören Sevdalı Bulut durur mu hiç? Hemen rüzgarları çağırmış, gökyüzünde kocaman olmuş ve Kara Seyfi'nin üzerine doğru gürlemiş.</p>
+            </div>
+        </div>
+
+        <div class="page" id="page-3">
+            <div class="story-text">
+                <p>Güvercin de kanat çırparak diğer kuşları yardıma çağırmış. Sevdalı Bulut, Kara Seyfi'yi kovmak için bütün gücünü toplamış ve şıpır şıpır yağmur olmaya başlamış.</p>
+                <p>Sevdalı Bulut yağmur olup bahçeye yağdıkça Kara Seyfi korkudan kaçıp gitmiş. Ama Sevdalı Bulut da yağmur damlalarına dönüştüğü için kaybolmuş.</p>
+                <p>Ertesi sabah o da nesi? Sevdalı Bulut'un yağdığı topraktan rengarenk yepyeni çiçekler açmış! Ayşe Kız ve Güvercin, dostlarının onlara bıraktığı bu güzel bahçede sonsuza dek mutlu yaşamışlar.</p>
+            </div>
+        </div>
+
+        <!-- AFFORDANCE AND FEEDBACK: Clearly labeled navigation buttons that provide feedback by changing states (disabled/enabled) based on user progress.-->
+        <div class="book-controls">
+            <button id="btnPrev" class="btn-page" disabled>← Önceki</button>
+            <!-- VİSİBİLİTY: Providing real-time status updates of the user's current position within the 4-page structure to improve orientation.-->
+            <span id="pageIndicator" class="page-number">Kapak</span>
+            <button id="btnNext" class="btn-page">Sonraki →</button>
+        </div>
+
+    </div>
+
+    <script>
+        // UI STATE MANAGEMENT: Initializing variables to track the current page and total page count for consistent navigation.
+        var suAnkiSayfa = 0;
+        var toplamSayfa = 3; 
+        
+        var btnGeri = document.getElementById('btnPrev');
+        var btnIleri = document.getElementById('btnNext');
+        var gosterge = document.getElementById('pageIndicator');
+
+       // UI FEEDBACK AND VISIBILITY: Managing page transitions by toggling active classes and updating the visual page indicator.
+        function sayfayiGuncelle() {
+            var sayfalar = document.getElementsByClassName('page');
+            
+            
+            for (var i = 0; i < sayfalar.length; i++) {
+                sayfalar[i].classList.remove('active');
+            }
+            
+            
+            document.getElementById('page-' + suAnkiSayfa).classList.add('active');
+
+            // TOLERANCE PRINCIPLE: Preventing user errors by disabling navigation buttons when the user reaches the start or end of the book.
+            btnGeri.disabled = (suAnkiSayfa === 0);
+            btnIleri.disabled = (suAnkiSayfa === toplamSayfa);
+
+            
+            if(suAnkiSayfa === 0) {
+                gosterge.innerText = "Kapak";
+            } else {
+                gosterge.innerText = "Sayfa " + suAnkiSayfa + " / " + toplamSayfa;
+            }
+        }
+
+        // INTERACTION STYLE: Direct manipulation of the UI to advance the narrative flow based on user clicks
+        btnIleri.onclick = function() {
+            if(suAnkiSayfa < toplamSayfa) {
+                suAnkiSayfa++;
+                sayfayiGuncelle();
+            }
+        };
+
+        // HUMAN-ACTION CYCLE: Allowing the user to evaluate and correct their movement by navigating back to previous content.
+        btnGeri.onclick = function() {
+            if(suAnkiSayfa > 0) {
+                suAnkiSayfa--;
+                sayfayiGuncelle();
+            }
+        };
+
+        // ACCESSIBILITY AND USER CHARACTERISTICS: Implementing text-to-speech technology to support users with reading or physical limitations.
+        var btnOku = document.getElementById('btnOku');
+        var okumaModu = false;
+        var tumMasal = "Sevdalı Bulut, Nâzım Hikmet. Bir varmış, bir yokmuş... Ülkenin birinde, kocaman ve yemyeşil bir bahçenin içinde yaşayan güzeller güzeli Ayşe Kız varmış. Ayşe Kız'ın bahçesi o kadar güzelmiş ki, içinde dünyadaki bütün çiçekler açar, ağaçların dalları meyvelerden yere değermiş. Ayşe Kız'ın çok sevdiği iki dostu varmış: Biri ağaçların arasında neşeyle uçan akıllı bir Güvercin, diğeri ise gökyüzünden onu hep gülümseyerek izleyen pamuk gibi bir Bulut'muş. Bu bulut onu o kadar severmiş ki herkes ona Sevdalı Bulut dermiş. Fakat bir gün, bu güzel bahçeye göz diken Kara Seyfi adında kötü kalpli bir adam çıkagelmiş. Kara Seyfi, Ayşe Kız'ın bahçesini elinden almak, o güzelim ağaçları kesip bahçeyi kurutmak istiyormuş. Ayşe Kız çok korkmuş ve üzülmüş. Gözlerinden boncuk boncuk yaşlar dökülmüş. Dostunun ağladığını gören Sevdalı Bulut durur mu hiç? Hemen rüzgarları çağırmış, gökyüzünde kocaman olmuş ve Kara Seyfi'nin üzerine doğru gürlemiş. Güvercin de kanat çırparak diğer kuşları yardıma çağırmış. Sevdalı Bulut, Kara Seyfi'yi kovmak için bütün gücünü toplamış ve şıpır şıpır yağmur olmaya başlamış. Sevdalı Bulut yağmur olup bahçeye yağdıkça Kara Seyfi korkudan kaçıp gitmiş. Ama Sevdalı Bulut da yağmur damlalarına dönüştüğü için gökyüzünde kaybolmuş. Ertesi sabah o da nesi? Sevdalı Bulut'un yağdığı topraktan rengarenk yepyeni çiçekler açmış! Ayşe Kız ve Güvercin, dostlarının onlara bıraktığı bu güzel bahçede sonsuza dek mutlu yaşamışlar.";
+
+        btnOku.onclick = function() {
+            if (okumaModu) {
+                window.speechSynthesis.cancel();
+                btnOku.innerHTML = "🔊 Tüm Masalı Dinle";
+                okumaModu = false;
+            } else {
+                var konusma = new SpeechSynthesisUtterance(tumMasal);
+                konusma.lang = 'tr-TR';
+                konusma.pitch = 1.2; 
+                konusma.rate = 0.9;  
+                
+                // SYSTEM FEEDBACK: Providing an immediate audio response to confirm the user's request to listen to the full story.
+                window.speechSynthesis.speak(konusma);
+                // VISIBILITY AND AFFORDANCE: Updating the button label dynamically to show the current state of the audio player (Play/Stop).
+                btnOku.innerHTML = "⏹️ Dinlemeyi Durdur";
+                okumaModu = true;
+
+                konusma.onend = function() {
+                    btnOku.innerHTML = "🔊 Tüm Masalı Dinle";
+                    okumaModu = false;
+                };
+            }
+        };
+    </script>
+</body>
+</html>

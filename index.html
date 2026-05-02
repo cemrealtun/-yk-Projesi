@@ -4,19 +4,31 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Öykü Bahçesi - Ana Sayfa</title>
-<link rel="icon" type="image/png" href="img/favicon.jpg">
-    
+
+    <link rel="icon" type="image/jpeg" href="img/favicon.jpg">
+
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     
     <style>
-        /* Modern ama sade bir görünüm için özel ayarlar */
+        
+        /* * UI PRINCIPLES: Simplicity & Consistency
+         * The off-white background (#fffaf0) reduces eye strain for reading (User Characteristics).
+         * High contrast between text (#333) and background ensures optimal 'Visibility'.
+         * Sans-serif fonts are used for 'Consistency' and better readability on screens.
+         */
         body {
-            background-color: #fffaf0; /* Göz yormayan yumuşak bir krem rengi */
+            background-color: #fffaf0; 
             color: #333;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
+        
+        /* * UI PRINCIPLES: Structure & Visibility
+         * The bright background color (#ff6b6b) draws attention and establishes a clear visual hierarchy.
+         * By separating the header from the main body, we apply the 'Structure' principle.
+         * Rounded bottom corners create a friendly and welcoming interface for the target audience.
+         */
         .header-title {
-            background-color: #ff6b6b; /* Canlı ama profesyonel durmayan bir kırmızı/pembe */
+            background-color: #ff6b6b;
             color: white;
             padding: 40px 20px;
             border-bottom-left-radius: 50px;
@@ -24,13 +36,25 @@
             text-align: center;
             
         }
+
+        /* * UI PRINCIPLES: Structure & Visibility
+         * This container groups the main navigation choices together, creating a solid 'Structure'.
+         * The negative margin-top (-30px) creates an overlapping effect with the header, linking the sections visually.
+         * The white background and box-shadow ensure the content stands out against the background (Visibility).
+         */
         .section-box {
             background: white;
             border-radius: 20px;
             padding: 30px;
-            margin-top: -30px; /* Header'ın içine doğru hafifçe girsin diye */
+            margin-top: -30px; 
             box-shadow: 0 4px 15px rgba(0,0,0,0.1);
         }
+
+        /* * UI PRINCIPLES: Affordance & Consistency
+         * Displaying the link as a block with padding and borders turns standard text into a large, clickable card (Affordance).
+         * This makes it especially easy for younger users to click.
+         * Applying this identical style to all category links ensures strict 'Consistency'.
+         */
         .age-link {
             display: block;
             text-decoration: none;
@@ -41,6 +65,11 @@
             border: 2px solid #eee;
             transition: all 0.3s ease;
         }
+
+        /* * UI PRINCIPLE: Feedback
+         * The hover state provides immediate visual 'Feedback' to the user.
+         * Changing the border color and slightly scaling up (scale 1.02) clearly communicates that the element is interactive and ready to be clicked.
+         */
         .age-link:hover {
             border-color: #ff6b6b;
             background-color: #fff5f5;
@@ -49,24 +78,40 @@
     </style>
 </head>
 <body>
-
+    <!-- UI DESIGN PRINCIPLE: Structure and Simplicity. 
+     The main entry point and first hierarchical layer of the site. -->
     <header class="header-title">
+    <!-- VISIBILITY PRINCIPLE: The purpose and content of the site are clearly presented to the user at first glance. -->
         <h1 class="fw-bold">Öykülerin Büyülü Dünyasına Hoş Geldiniz</h1>
-        <p>Her yaşa uygun, sesli ve renkli hikayeler</p>
-<div class="container text-center mt-4">
-    <button id="btnAnons" class="btn btn-warning shadow fw-bold px-5 py-3" 
-            style="border-radius: 50px; font-size: 1.1rem;"
-            aria-label="Sayfayı sesli dinlemek için tıklayın">
-        🔊 Sayfayı Dinlemek İçin Tıklayınız
-    </button>
-</div>
-    </header>
 
+        <p>Her yaşa uygun, sesli ve renkli hikayeler</p>
+
+<div class="container text-center mt-4">
+    <!-- ACCESSIBILITY AND PHYSICAL LIMITATIONS: Voice support has been added for users with reading difficulties or visual impairments. -->
+    <!-- AFFORDANCE: The icon and button design emphasizes the clickable nature of the object. -->
+    <button id="btnAnons" class="btn btn-warning shadow fw-bold px-5 py-3"
+
+            style="border-radius: 50px; font-size: 1.1rem;"
+
+            aria-label="Sayfayı sesli dinlemek için tıklayın">
+
+        🔊 Sayfayı Dinlemek İçin Tıklayınız
+
+    </button>
+
+</div>
+
+    </header> 
+     <!-- UI DESIGN PRINCIPLE: Structure. 
+      Content is grouped in a centralized order using the row and justify-content-center classes, 
+      making it easier for the user to focus.-->
     <main class="container">
         <div class="row justify-content-center">
             <div class="col-md-8 section-box">
+                <!-- VISIBILITY: The user is guided by a clear question 
+                ("Which story are you looking for?") indicating what they need to do. -->
                 <h4 class="text-center mb-4 text-muted">Kime göre bir öykü arıyorsun?</h4>
-                
+                <!-- AFFORDANCE and INTERACTION: The 'age-link' class and visual icons (emojis) are used to make the user feel that these areas are clickable.-->
                 <a href="ilkokul.html" class="age-link" aria-label="İlkokul seviyesi öyküler">
                     <div class="d-flex align-items-center">
                         <span style="font-size: 2rem; margin-right: 20px;">🌈</span>
@@ -96,33 +141,44 @@
                         </div>
                     </div>
                 </a>
-
+                <!--USER ANALYSIS AND ACCESSIBILITY: Categorization has been done for different age groups (Primary School, Middle School, High School); 
+                and physical limitations have been taken into account for visually impaired users by adding 'aria-label' and screen reader support.-->
                 <div class="alert alert-info mt-4 py-2" role="alert">
                     <small>💡 <strong>Bilgi:</strong> Sayfalarımız ekran okuyucularla uyumludur ve sesli okuma desteği içerir.</small>
                 </div>
             </div>
         </div>
     </main>
-
+     
+    <!-- PROJECT IDENTITY AND COPYRIGHT: 
+    A footer containing information about the project group and completing the page hierarchy. -->
     <footer class="text-center mt-5 p-4 text-muted">
         <small>© 2026 Öykü Bahçesi Grubu -Tüm hakları saklıdır.</small>
     </footer>
-
+     
+    <!-- EXTERNAL TECHNOLOGY: 
+     A link to a script used to run the interactive features of the Bootstrap library specified in the project requirements.-->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 <script>
-    const btn = document.getElementById('btnAnons');
-    btn.addEventListener('click', () => {
-        window.speechSynthesis.cancel(); // Önceki sesleri durdur
+    // JAVASCRIPT USAGE:
+    // Blocks of JavaScript code that manage the dynamic features of a website and enable user interaction
+    const btn = document.getElementById('btnAnons'); //-- DOM INTERACTION:
+    btn.addEventListener('click', () => {            // An event listener has been assigned to the button object within the HTML by accessing it via JavaScript.
+        window.speechSynthesis.cancel(); // DESIGN PRINCIPLE (Tolerance): 
+                                        //  An error prevention mechanism that cancels previous audio recordings to prevent sound mixing when the user presses the button repeatedly.
         
         const metin = "Öykü Bahçesine Hoş Geldiniz. Lütfen okumak veya dinlemek istediğiniz yaş grubunu seçin. Seçenekler: İlkokul, Ortaokul ve Lise grubu.";
         const konusma = new SpeechSynthesisUtterance(metin);
-        konusma.lang = 'tr-TR';
+        konusma.lang = 'tr-TR'; // USER ANALYSIS AND LOCALIZATION: 
+                               // The language has been set to Turkish to suit the target audience, and the pitch/rate has been optimized for user experience.
 
-        // SES AYARLARI (Burayı dilediğin gibi değiştirebilirsin)
-        konusma.pitch = 1.2;  // Sesin inceliği (0 ile 2 arası. 1 normaldir, 2 çok incedir)
-        konusma.rate = 0.9;   // Konuşma hızı (0.1 ile 10 arası. 1 normaldir, 0.8 biraz daha yavaştır)
-        konusma.volume = 1;   // Ses seviyesi (0 ile 1 arası)
-
+        
+        konusma.pitch = 1.2;  
+        konusma.rate = 0.9;  
+        konusma.volume = 1;   
+        
+        // FEEDBACK: 
+        // The stage where the system completes the interaction by providing an audible response to the user's button press action.
         window.speechSynthesis.speak(konusma);
     });
 </script>

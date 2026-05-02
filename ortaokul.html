@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<!-- Defines the document as HTML5 standard -->
+<html lang="tr">
+
+<head>
+<!-- Character encoding: Ensures special characters are displayed correctly -->
+    <meta charset="UTF-8">
+<!-- Responsive Design: Ensures the page scales correctly on mobile devices -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Öykü Bahçesi - Ortaokul Grubu</title>
+<!-- External Libraries -->
+    <!-- Bootstrap CSS: Used for ready-made buttons, layouts, and grid systems -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<!-- Google Fonts: Adds modern and aesthetic fonts (Poppins and Great Vibes) to the page -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+
+    <style>
+
+        /* CSS Variables: Allows us to define colors once and reuse them. 
+           This makes theme changes very easy. */
+
+        :root {
+
+            --primary-blue: #1d6595;
+
+            --bg-color: #f4f1ea;
+
+            --gold: #f1c40f;
+
+            --dark: #2c3e50;
+
+            --btn-gray: #7f8c8d; 
+
+        }
+
+
+
+        body {
+
+            background-color: var(--bg-color);  /* Using the defined variable */
+
+            font-family: 'Poppins', sans-serif;
+
+            margin: 0;
+
+            overflow-x: hidden;   /* Prevents horizontal scrolling */
+
+        }
+
+
+
+        /* --- MAIN MENU DESIGN --- */
+
+        #main-menu {
+
+            display: flex;  /* Flexible box model for layout */
+
+            flex-direction: column;/* Aligns content vertically */
+
+            align-items: center;/* Centers items horizontally */
+
+            padding: 50px 20px;
+
+            background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);/* Stylish gradient background */
+
+            min-height: 100vh; /* Takes up full screen height */
+
+        }
+
+
+
+        .header-section {
+
+            text-align: center;
+
+            color: white;
+
+            margin-bottom: 40px;
+
+        }
+
+
+
+        .header-section h1 { font-weight: 700; font-size: 2.5rem; margin-bottom: 10px; }
+
+
+/* Book Card Grid Layout */
+        .book-grid {
+
+            display: flex;
+
+            gap: 30px;/* Space between cards */
+
+            justify-content: center;
+
+            flex-wrap: wrap;  /* Cards wrap to the next line on smaller screens */
+
+            max-width: 1200px;
+
+            margin-bottom: 40px; 
+
+        }
+
+
+/* Individual Book Card */
+        .book-item {
+
+            background: white;
+
+            padding: 15px;
+
+            border-radius: 20px;
+
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2); /* Shadow for depth effect */
+
+            transition: transform 0.3s ease;/* Duration for hover animation */
+
+            cursor: pointer;
+
+            width: 280px;
+
+            text-align: center;
+
+        }
+
+
+/* Subtle jump effect when hovering over a card */
+        .book-item:hover { transform: translateY(-10px); }
+
+
+
+        .book-item img {
+
+            width: 100%;
+
+            height: 380px;
+
+            object-fit: cover;  /* Maintains aspect ratio while filling the area */
+
+            border-radius: 10px;
+
+            margin-bottom: 15px;
+
+        }
+
+
+
+        .book-item h3 { color: var(--dark); font-size: 1.2rem; font-weight: 600; margin: 5px 0; }
+
+        .book-item p { color: #7f8c8d; font-size: 0.9rem; }
+
+
+
+        
+
+        .btn-home {
+
+            background-color: #708090; 
+
+            color: white;
+
+            border: none;
+
+            padding: 12px 40px;
+
+            border-radius: 30px;
+
+            font-size: 1rem;
+
+            font-weight: 500;
+
+            text-decoration: none;
+
+            transition: background-color 0.3s, transform 0.2s;
+
+            margin-bottom: 50px;
+
+            display: inline-block;
+
+        }
+
+
+
+        .btn-home:hover {
+
+            background-color: #5d6a78;
+
+            color: white;
+
+            transform: scale(1.05);
+
+        }
+
+
+
+        .footer-text {
+
+            color: rgba(255,255,255,0.7);
+
+            font-size: 0.85rem;
+
+            margin-top: auto;
+
+            padding-bottom: 20px;
+
+        }
+
+
+
+        /* --- READING MODE (3D EFFECT)  --- */
+
+        #reading-mode {
+
+            display: none; /* Hidden by default; toggled via JS */
+
+            position: fixed; /* Fixed to the screen overlay */
+
+            inset: 0; /* Shorthand for top, bottom, right, left: 0 (full screen) */
+
+            background: #e0ddd5;
+
+            z-index: 1000;   /* Ensures it stays on top of everything */
+
+            flex-direction: column;
+
+            align-items: center;
+
+        }
+
+
+
+        .reading-header {
+
+            width: 100%;
+
+            padding: 20px;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+        }
+
+
+
+        .btn-back {
+
+            background: #bdc3c7;
+
+            border: none;
+
+            padding: 8px 20px;
+
+            border-radius: 20px;
+
+            font-weight: 600;
+
+        }
+
+
+
+        .btn-listen {
+
+            background: var(--gold);
+
+            border: none;
+
+            padding: 8px 25px;
+
+            border-radius: 20px;
+
+            font-weight: 600;
+
+        }
+
+
+/* Book Placement Area */
+        .book-container {
+
+            position: relative;
+
+            width: 450px;
+
+            height: 600px;
+
+            perspective: 1500px;  /* Creates 3D depth. Required for page flip effect */
+
+            margin-top: 20px;
+
+        }
+
+
+/* Page Structure */
+        .paper {
+
+            position: absolute;
+
+            width: 100%;
+
+            height: 100%;
+
+            top: 0; left: 0;
+
+            transform-origin: left; /* Ensures the page flips from the left (book spine) */
+
+            transition: transform 0.8s cubic-bezier(0.645, 0.045, 0.355, 1); /* Smooth flip animation */
+
+            transform-style: preserve-3d;/* Maintains 3D positioning for front/back faces */
+
+            visibility: hidden;
+
+        }
+
+
+
+        .paper.active { visibility: visible; }
+
+
+/* Front and Back Face of a Page */
+        .front, .back {
+
+            position: absolute;
+
+            width: 100%; height: 100%;
+
+            top: 0; left: 0;
+
+            backface-visibility: hidden;  /* Hides the back side of content when flipped */
+
+            background: white;
+
+            padding: 40px;
+
+            box-shadow: inset 3px 0 10px rgba(0,0,0,0.1), 5px 5px 15px rgba(0,0,0,0.1);
+
+            display: flex;
+
+            flex-direction: column;
+
+            justify-content: center;
+
+            border-radius: 0 15px 15px 0;
+
+        }
+
+
+/* The back face is rotated 180 degrees initially */
+        .back { transform: rotateY(180deg); border-radius: 15px 0 0 15px; }
+/* This class is added via JS to trigger the flip */
+        .flipped { transform: rotateY(-180deg); }
+
+
+
+        .cover-img-large {
+
+            width: 100%; height: 80%; object-fit: cover; border-radius: 10px; margin-bottom: 20px;
+
+        }
+
+
+
+        .page-content { font-size: 1.1rem; line-height: 1.8; text-align: justify; color: #333; }
+
+        .page-footer { position: absolute; bottom: 20px; left: 0; width: 100%; text-align: center; font-size: 0.8rem; color: #999; }
+
+
+
+        .reading-nav {
+
+            margin-top: 30px;
+
+            display: flex;
+
+            gap: 15px;
+
+        }
+
+
+
+        .nav-btn {
+
+            background: #fff;
+
+            border: 1px solid #ddd;
+
+            padding: 10px 30px;
+
+            border-radius: 25px;
+
+            font-weight: 600;
+
+            transition: 0.3s;
+
+        }
+
+
+
+        .nav-btn:hover { background: #f8f9fa; }
+
+
+
+    </style>
+
+</head>
+
+<body>
+
+<!-- MAIN MENU: Where the user selects a book -->
+
+    <div id="main-menu">
+
+        <div class="header-section">
+
+            <p>🌈 Sihirli Ortaokul Öyküleri</p>
+
+            <h1>Öykü Bahçesi'ne Hoş Geldin!</h1>
+
+            <p>Klasik eserlerin dünyasında bir yolculuğa hazır mısın?</p>
+
+        </div>
+
+
+
+        <div class="book-grid">
+<!-- onclick: Triggers the startReading function in JS -->
+            <div class="book-item" onclick="startReading('midas')">
+
+                <img src="midas.png" alt="Midas">
+
+                <h3>Midas'ın Kulakları</h3>
+
+                <p>Güngör Dilmen</p>
+
+            </div>
+
+            <div class="book-item" onclick="startReading('kasagi')">
+
+                <img src="kasagi.png" alt="Kaşağı">
+
+                <h3>Kaşağı</h3>
+
+                <p>Ömer Seyfettin</p>
+
+            </div>
+
+            <div class="book-item" onclick="startReading('prens')">
+
+                <img src="prens.png" alt="Küçük Prens">
+
+                <h3>Küçük Prens</h3>
+
+                <p>Antoine de Saint-Exupéry</p>
+
+            </div>
+
+        </div>
+
+
+
+        
+
+        <a href="index.html" class="btn-home">← Ana Sayfaya Dön</a>
+
+
+
+        <div class="footer-text">
+
+            © 2026 Öykü Bahçesi Grubu - Ortaokul Bölümü
+
+        </div>
+
+    </div>
+
+
+<!-- READING MODE: Screen that opens after a book is selected -->
+    <div id="reading-mode">
+
+        <div class="reading-header">
+
+            <button class="btn-back" onclick="stopReading()">← Öykü Bahçesi</button>
+<!-- Text-to-speech feature button -->
+            <button class="btn-listen" id="listen-btn">🔊 Masalı Dinle</button>
+
+        </div>
+
+<!-- This container will be filled dynamically via JS -->
+
+        <div class="book-container" id="book-ui"></div>
+
+
+
+        <div class="reading-nav">
+
+            <button class="nav-btn" onclick="goBack()">Önceki</button>
+
+            <button class="nav-btn" onclick="goNext()">Sonraki</button>
+
+        </div>
+
+    </div>
+
+
+
+    <script>
+
+       /* DATA STRUCTURE (DATABASE): A JS object holding the story content */
+        const library = {
+
+            midas: {
+
+                title: "Midas'ın Kulakları",
+
+                img: "midas.png",
+
+                pages: [
+
+                    "Kral Midas, Apollon ve Pan arasındaki müzik yarışmasında taraf tutunca, Apollon onun kulaklarını eşek kulağına çevirir. Midas bu sırrı herkesten saklar.",
+
+                    "Sırrı sadece berberi bilir. Berber dayanamayıp bir kuyuya fısıldar: 'Midas'ın kulakları eşek kulakları!' Sazlar rüzgarla bu sırrı tüm dünyaya yayar.",
+
+                    "Sonunda Midas, dürüstlüğün ve hatalarıyla barışmanın önemini anlar. Kulakları düzelir ve bilge bir kral olur."
+
+                ]
+
+            },
+
+            kasagi: {
+
+                title: "Kaşağı",
+
+                img: "kasagi.png",
+
+                pages: [
+
+                    "Ömer, babasının çok sevdiği gümüş kaşağıyı bozunca suçu kardeşi Hasan'ın üzerine atar. Hasan suçsuz yere cezalandırılır.",
+
+                    "Hasan üzüntüden hastalanır. Ömer vicdan azabı çekse de korkusundan bir türlü gerçeği itiraf edemez.",
+
+                    "Hasan vefat ettiğinde Ömer büyük bir pişmanlık duyar. Bu olay ona dürüstlüğün ne kadar kıymetli olduğunu öğretir."
+
+                ]
+
+            },
+
+            prens: {
+
+                title: "Küçük Prens",
+
+                img: "prens.png",
+
+                pages: [
+
+                    "Küçük Prens, kendi küçük gezegeninde çiçeğiyle mutlu yaşarken dünyayı keşfetmeye karar verir. Sahra Çölü'ne düşen bir pilotla dost olur.",
+
+                    "Bir tilkiyle tanışır ve 'evcilleştirmenin' yani bağ kurmanın anlamını öğrenir. 'İnsan ancak yüreğiyle baktığında gerçeği görebilir.'",
+
+                    "Küçük Prens, sevgisinin ve sorumluluklarının farkına vararak kendi gezegenine ve sevgili çiçeğine geri döner."
+
+                ]
+
+            }
+
+        };
+
+
+/* STATE VARIABLES: Tracks which book and page the user is currently on */
+        let currentBook = null;
+
+        let currentPage = 1;
+
+        const synth = window.speechSynthesis; // Initializes the browser's speech synthesis engine
+
+
+/* FUNCTION: Starts the book and builds the HTML dynamically */
+        function startReading(id) {  
+
+            currentBook = library[id];
+
+            currentPage = 1;
+
+            const container = document.getElementById('book-ui');
+
+            
+// Using Template Literals to build the HTML structure within JS
+            container.innerHTML = `
+
+                <div class="paper active" id="p1" style="z-index: 5;">
+
+                    <div class="front">
+
+                        <img src="${currentBook.img}" class="cover-img-large">
+
+                        <h2 style="text-align:center">${currentBook.title}</h2>
+
+                        <p style="text-align:center; color:#666">Okumaya başlamak için sonraki butonuna tıkla...</p>
+
+                    </div>
+
+                    <div class="back">
+
+                        <p class="page-content">${currentBook.pages[0]}</p>
+
+                        <div class="page-footer">Sayfa 1 / 3</div>
+
+                    </div>
+
+                </div>
+
+                <div class="paper active" id="p2" style="z-index: 4;">
+
+                    <div class="front">
+
+                        <p class="page-content">${currentBook.pages[1]}</p>
+
+                        <div class="page-footer">Sayfa 2 / 3</div>
+
+                    </div>
+
+                    <div class="back">
+
+                        <p class="page-content">${currentBook.pages[2]}</p>
+
+                        <div class="page-footer">Sayfa 3 / 3</div>
+
+                    </div>
+
+                </div>
+
+            `;
+
+
+// Hide the menu and show reading mode
+            document.getElementById('main-menu').style.display = 'none';
+
+            document.getElementById('reading-mode').style.display = 'flex';
+
+        }
+
+
+
+        function stopReading() {
+
+            synth.cancel();
+
+            document.getElementById('main-menu').style.display = 'flex';
+
+            document.getElementById('reading-mode').style.display = 'none';
+
+        }
+
+
+/* FUNCTION: Flips the page forward (by adding a CSS class) */
+        function goNext() {
+
+            if(currentPage === 1) {
+
+                document.getElementById('p1').classList.add('flipped');
+
+                currentPage = 2;
+
+            } else if(currentPage === 2) {
+
+                document.getElementById('p2').classList.add('flipped');
+
+                currentPage = 3;
+
+            }
+
+        }
+
+/* FUNCTION: Flips the page backward (by removing a CSS class) */
+
+        function goBack() {
+
+            if(currentPage === 3) {
+
+                document.getElementById('p2').classList.remove('flipped');
+
+                currentPage = 2;
+
+            } else if(currentPage === 2) {
+
+                document.getElementById('p1').classList.remove('flipped');
+
+                currentPage = 1;
+
+            }
+
+        }
+
+
+/* FUNCTION: Text-to-Speech (Web Speech API) */
+        document.getElementById('listen-btn').onclick = () => {
+
+            if (synth.speaking) {
+
+                synth.cancel();  // Stop if already speaking
+
+                document.getElementById('listen-btn').innerText = "🔊 Masalı Dinle";
+
+            } else {
+// Combine all pages and read aloud
+                const fullText = currentBook.pages.join(" ");
+
+                const utter = new SpeechSynthesisUtterance(fullText);
+
+                utter.lang = 'tr-TR'; // Set language to Turkish
+
+                utter.onend = () => document.getElementById('listen-btn').innerText = "🔊 Masalı Dinle";
+
+                synth.speak(utter);
+
+                document.getElementById('listen-btn').innerText = "⏹️ Dinlemeyi Durdur";
+
+            }
+
+        };
+
+    </script>
+
+</body>
+
+</html>  

@@ -9,21 +9,136 @@
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Great+Vibes&display=swap" rel="stylesheet">
     <style>
         body { background: radial-gradient(circle, #2c3e50 0%, #000000 100%); display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; margin: 0; font-family: 'Georgia', serif; overflow: hidden; }
-        .book-wrapper { display: flex; align-items: center; justify-content: center; width: 100%; height: 620px; transition: transform 0.8s ease; }
-        .book-container { position: relative; width: 450px; height: 600px; perspective: 1500px; }
-        .paper { position: absolute; width: 100%; height: 100%; top: 0; left: 0; transform-origin: left; transition: transform 0.8s cubic-bezier(0.645, 0.045, 0.355, 1); transform-style: preserve-3d; }
-        .front, .back { position: absolute; width: 100%; height: 100%; top: 0; left: 0; backface-visibility: hidden; background: #fdf5e6; border: 1px solid #d2b48c; box-shadow: inset 5px 0 15px rgba(0,0,0,0.1), 10px 10px 20px rgba(0,0,0,0.3); padding: 40px; display: flex; flex-direction: column; justify-content: center; }
-        .back { transform: rotateY(180deg); border-radius: 15px 0 0 15px; }
-        .front { border-radius: 0 15px 15px 0; z-index: 2; }
-        .cover-page { padding: 0 !important; position: relative; overflow: hidden; justify-content: center; align-items: center; }
-        .cover-img { width: 100%; height: 100%; object-fit: cover; position: absolute; }
-        .cover-overlay { position: absolute; width: 100%; height: 100%; background: rgba(0,0,0,0.25); display: flex; justify-content: center; align-items: flex-start; padding-top: 450px; }
-        .cover-title { font-family: 'Great Vibes', cursive; font-size: 5rem; color: #fff; text-shadow: 3px 3px 10px rgba(0,0,0,0.8); }
-        .flipped { transform: rotateY(-180deg); }
-        p { font-size: 1.05rem; line-height: 1.7; text-align: justify; color: #3e2723; margin: 0; }
-        .page-num { position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); font-weight: bold; color: #a1887f; font-size: 0.9rem; }
-        .btn-nav { margin-top: 30px; display: flex; gap: 20px; z-index: 100; }
-        .btn-custom { border-radius: 30px; padding: 12px 35px; font-weight: bold; }
+        .book-wrapper/* Main container that holds the book and keeps it centered */
+                {/* Centers everything inside (the book) */
+                 display: flex;
+                  align-items: center;
+                  justify-content: center;
+                 /* Full width and fixed height for the area */
+                  width: 100%;
+                  height: 620px; 
+                 /* Smooth movement effect when it changes */
+                  transition: transform 0.8s ease; }
+        .book-container/* The actual box for the book with 3D settings */
+                {
+                  position: relative;/* Needed to position pages inside correctly */
+                  width: 450px; /* Book dimensions */
+                  height: 600px; 
+                  perspective: 1500px;/* Gives the 3D depth effect for page flips */
+                 }
+        .paper /* Styling for each individual page of the book */
+                { /* Stack pages on top of each other */
+                  position: absolute; 
+                  width: 100%; 
+                  height: 100%;
+                  top: 0; left: 0;
+                  transform-origin: left;/* Set the "hinge" point to the left side like a real book */
+                  transition: transform 0.8s cubic-bezier(0.645, 0.045, 0.355, 1);/* Smooth page flip animation with a custom speed curve */
+                  transform-style: preserve-3d; /* Allow children (front/back of page) to exist in 3D space */
+                }
+
+        .front, /* Styling for both the front and back of each page */
+        .back 
+               { position: absolute;
+                width: 100%;
+                height: 100%;
+                top: 0;
+                left: 0;
+                backface-visibility: hidden;/* Hide the back side of the face when it's turned away */
+                /* Page appearance: light paper color, borders, and shadows for depth */
+                background: #fdf5e6;
+                border: 1px solid #d2b48c;
+                box-shadow: inset 5px 0 15px rgba(0,0,0,0.1), 10px 10px 20px rgba(0,0,0,0.3);
+                /* Internal layout: space for text and centering */
+                padding: 40px;
+                display: flex; 
+                flex-direction: column;
+                justify-content: center; 
+                }
+        .back /* Specific settings for the back side of a page */
+               { 
+                
+                 transform: rotateY(180deg);/* Flip the back face initially so it's behind the front */
+                 border-radius: 15px 0 0 15px; /* Rounded corners for the left side when the page is turned */
+               }
+        .front/* Specific settings for the front side of a page */
+               { 
+                border-radius: 0 15px 15px 0;/* Rounded corners for the right side (the book edge) */
+                z-index: 2;/* Keep the front side on top of the back side */
+               }
+        .cover-page /* Styling for the book cover page */
+               { 
+               padding: 0 !important; /* Remove default padding to make the cover image/content fit perfectly */
+               position: relative;/* Needed for positioning any elements inside the cover */
+               overflow: hidden; /* Keeps everything inside the cover boundaries (no messy edges) */
+               justify-content: center;/* Centers the title or cover art perfectly */
+               align-items: center;
+               } 
+
+        .cover-img/* Styling for the book cover image */
+               { 
+                 width: 100%; /* Make the image fill the entire cover area */
+                 height: 100%; 
+                 object-fit: cover;/* Resize the image to fit perfectly without stretching it */
+                 position: absolute;/* Place it in the background of the cover page */
+               }
+
+        .cover-overlay /* Semi-transparent layer over the cover image */
+            { 
+              position: absolute;
+              width: 100%;/* Covers the entire image area */
+              height: 100%; 
+              background: rgba(0,0,0,0.25); /* Adds a dark tint to make text pop (black with 25% opacity) */
+              display: flex;/* Layout to position the title or logo */
+              justify-content: center;
+              align-items: flex-start;
+              padding-top: 450px; /* Push the content towards the bottom (450px from top) */
+           }
+ 
+        .cover-title /* Style for the main book title on the cover */
+            { 
+            font-family: 'Great Vibes', cursive; /* Fancy font style and large size */
+            font-size: 5rem;
+            color: #fff; 
+            text-shadow: 3px 3px 10px rgba(0,0,0,0.8); }/* Shadow to make the title readable against any background */
+
+        .flipped/* Class added via JavaScript to flip the page */
+             { 
+            transform: rotateY(-180deg);/* Rotates the page 180 degrees to the left */
+             }
+        p /* General style for the text inside pages */
+         { 
+           font-size: 1.05rem;
+           line-height: 1.7;/* Adds nice space between lines */
+           text-align: justify;/* Aligns text neatly on both sides */
+           color: #3e2723;
+           margin: 0;
+        }
+        .page-num /* Small page number at the bottom */
+            {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            /* Perfect horizontal centering */
+            transform: translateX(-50%); 
+            font-weight: bold;
+            color: #a1887f;
+            font-size: 0.9rem;
+             }
+
+        .btn-nav /* Container for the Next/Back buttons */
+            {
+             margin-top: 30px;
+             display: flex; 
+             gap: 20px;/* Space between buttons */
+             z-index: 100; /* Ensure buttons stay on top of other elements */
+       }
+        .btn-custom /* Custom look for the navigation buttons */
+             {
+               border-radius: 30px;/* Rounded pill-shape buttons */
+               padding: 12px 35px; 
+               font-weight: bold; 
+             }
     </style>
 </head>
 <body>
@@ -122,40 +237,48 @@
     <audio id="hikayeSes" src="deli-dumrul.mp3"></audio>
 
     <script>
-        const wrapper = document.querySelector("#wrapper");
-        const papers = Array.from(document.querySelectorAll(".paper"));
-        const sayfaSesi = document.querySelector("#sayfaSesi");
+        const wrapper = document.querySelector("#wrapper");// Selecting the main wrapper of the book
+        const papers = Array.from(document.querySelectorAll(".paper"));// Creating an array from all elements with the "paper" class
+        const sayfaSesi = document.querySelector("#sayfaSesi");// Selecting audio elements for page turning and story narration
         const hikayeSes = document.querySelector("#hikayeSes");
-        let cur = 1;
-        const total = papers.length;
-
+        let cur = 1;// Keeping track of the current page (starts at 1)
+        const total = papers.length;// Getting the total number of pages in the book
+        // Function for the "Next" button click
         document.querySelector("#nextBtn").onclick = () => {
+           // Check if there are still pages to flip
             if(cur <= total) {
                 const paper = papers[cur-1];
+                // Flip the current page and update its layer order
                 paper.classList.add("flipped");
                 paper.style.zIndex = cur;
+                // If it's the first page, shift the book to the right for better view
                 if(cur === 1) wrapper.style.transform = "translateX(225px)";
+                // Reset and play the page turning sound effect
                 sayfaSesi.currentTime = 0;
                 sayfaSesi.play(); 
+                // Move to the next page index
                 cur++;
             }
         };
-
+         // Function for the "Previous" button click
         document.querySelector("#prevBtn").onclick = () => {
+                // Check if we are not on the first page
             if(cur > 1) {
+             // Go back to the previous page index
                 cur--;
                 const paper = papers[cur-1];
-                paper.classList.remove("flipped");
-                paper.style.zIndex = total + 5 - cur;
-                if(cur === 1) wrapper.style.transform = "translateX(0px)";
-                sayfaSesi.currentTime = 0;
+                paper.classList.remove("flipped");// Remove the flip effect to close the page
+                paper.style.zIndex = total + 5 - cur;// Adjust layer order so the closing page stays on top
+                if(cur === 1) wrapper.style.transform = "translateX(0px)";// If we go back to the cover, center the book again
+                sayfaSesi.currentTime = 0;// Reset and play the page turning sound
                 sayfaSesi.play();
             }
         };
-
+          // Function for the "Listen" button to play or pause the story audio
         document.getElementById('btnOku').onclick = () => {
+           // If the audio is not playing, start it and change button text to "Pause
             if (hikayeSes.paused) { hikayeSes.play(); document.getElementById('btnOku').innerHTML = "⏸ Durdur"; }
-            else { hikayeSes.pause(); document.getElementById('btnOku').innerHTML = "🔊 Sesli Dinle"; }
+            else { hikayeSes.pause(); document.getElementById('btnOku').innerHTML = "🔊 Sesli Dinle"; }// If it's already playing, pause it and change button text back to "Listen"
         };
     </script>
 </body>

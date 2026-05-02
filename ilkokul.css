@@ -1,0 +1,86 @@
+/* * UI PRINCIPLE: Simplicity and Visual Identity [cite: 27]
+ * Using a soft background color (#e3f2fd) to create a calm, child-friendly environment. 
+ */
+body {
+    background-color: #e3f2fd; 
+    color: #2c3e50;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* * UI PRINCIPLE: Structure and Visibility [cite: 24, 27]
+ * The header acts as a primary focal point with a vibrant blue (#4facfe) to capture the user's attention.
+ */
+.header-title {
+    background-color: #4facfe; 
+    color: white;
+    padding: 50px 20px;
+    border-bottom-left-radius: 50px;
+    border-bottom-right-radius: 50px;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+/* * UI PRINCIPLE: Feedback and Affordance [cite: 24]
+ * The hover transformation provides immediate visual feedback, signaling that the card is an interactive element.
+ */
+.story-card:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+    border-color: #ffc107; 
+}
+
+/* * UI PRINCIPLE: Visibility and Physical Constraints [cite: 21, 24]
+ * 'object-fit: cover' ensures that the book cover images are displayed clearly without distortion for easy recognition.
+ */
+.story-img {
+    width: 100%;
+    height: 450px;
+    object-fit: cover; 
+    display: block;
+}
+
+/* * UI PRINCIPLE: Consistency [cite: 27]
+ * Maintains a uniform card layout to provide a predictable user interface across the 4-page website. [cite: 11]
+ */
+.story-card {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden; 
+    transition: all 0.3s ease;
+    border: 2px solid #ddd;
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    height: 100%; 
+}
+
+/* * UI DESIGN: Content Arrangement [cite: 25]
+ * Centered flexbox layout ensures the story details are organized and easy to read for the target audience. [cite: 20]
+ */
+.story-body {
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    display: flex;      
+    padding: 20px;
+    text-align: center;
+}
+
+/* * UI CONTROL: Graphical Interface Controls (Buttons) [cite: 30]
+ * High-contrast color choices used to make the functional controls visible and distinct. [cite: 24]
+ */
+.btn-anons {
+    background-color: #ffc107;
+    color: #333;
+    border: none;
+    transition: transform 0.2s;
+}
+
+/* * UI PRINCIPLE: Feedback [cite: 24]
+ * Scale effect rewards the user's hover action, confirming the control is ready for interaction.
+ */
+.btn-anons:hover {
+    transform: scale(1.05);
+    background-color: #ffca2c;
+}

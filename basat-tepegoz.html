@@ -1,122 +1,269 @@
-
 <!DOCTYPE html>
 <html lang="tr">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Basat'ın Tepegözü Öldürmesi</title>
-<link rel="icon" type="image/png" href="img/favicon.jpg">
+    <link rel="icon" type="image/png" href="img/favicon.jpg">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Great+Vibes&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Great+Vibes&display=swap"
+        rel="stylesheet">
     <style>
-        body { background: radial-gradient(circle, #2c3e50 0%, #070707fb 100%); display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; margin: 0; font-family: 'Georgia', serif; overflow: hidden; }
-        .book-wrapper { display: flex; align-items: center; justify-content: center; width: 100%; height: 620px; transition: transform 0.8s ease; }
-        .book-container { position: relative; width: 450px; height: 600px; perspective: 1500px; }
-        .paper { position: absolute; width: 100%; height: 100%; top: 0; left: 0; transform-origin: left; transition: transform 0.8s cubic-bezier(0.645, 0.045, 0.355, 1); transform-style: preserve-3d; }
-        
-        .front, .back { 
-            position: absolute; width: 100%; height: 100%; top: 0; left: 0; 
-            backface-visibility: hidden; background: #fdf5e6; border: 1px solid #d2b48c; 
-            box-shadow: inset 5px 0 15px rgba(0,0,0,0.1), 10px 10px 20px rgba(0,0,0,0.3); 
-            padding: 40px; display: flex; flex-direction: column; 
-            justify-content: center; /* METNİ DİKEYDE ORTALIYOR */
+        body {
+            background: radial-gradient(circle, #2c3e50 0%, #070707fb 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            font-family: 'Georgia', serif;
+            overflow: hidden;
         }
 
-        .back { transform: rotateY(180deg); border-radius: 15px 0 0 15px; }
-        .front { border-radius: 0 15px 15px 0; z-index: 2; }
-        .cover-page { padding: 0 !important; position: relative; overflow: hidden; justify-content: center; align-items: center; }
-        .cover-img { width: 100%; height: 100%; object-fit: cover; position: absolute; }
-        .cover-overlay { padding-top: 25px; position: absolute; width: 100%; height: 100%; background: rgba(0,0,0,0.25); display: flex; justify-content: center; align-items: center; }
-        .cover-title { font-family: 'Great Vibes', cursive; font-size: 5rem; color: #fff; text-shadow: 3px 3px 10px rgba(0,0,0,0.8); }
-        .flipped { transform: rotateY(-180deg); }
+        .book-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 620px;
+            transition: transform 0.8s ease;
+        }
 
-        p { font-size: 1.05rem; line-height: 1.7; text-align: justify; color: #3e2723; margin: 0; }
-        
-        .page-num { position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); font-weight: bold; color: #a1887f; font-size: 0.9rem; }
-        .btn-nav { margin-top: 30px; display: flex; gap: 20px; z-index: 100; }
-        .btn-custom { border-radius: 30px; padding: 12px 35px; font-weight: bold; }
+        .book-container {
+            position: relative;
+            width: 450px;
+            height: 600px;
+            perspective: 1500px;
+        }
+
+        .paper {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            transform-origin: left;
+            transition: transform 0.8s cubic-bezier(0.645, 0.045, 0.355, 1);
+            transform-style: preserve-3d;
+        }
+
+        .front,
+        .back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            backface-visibility: hidden;
+            background: #fdf5e6;
+            border: 1px solid #d2b48c;
+            box-shadow: inset 5px 0 15px rgba(0, 0, 0, 0.1), 10px 10px 20px rgba(0, 0, 0, 0.3);
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .back {
+            transform: rotateY(180deg);
+            border-radius: 15px 0 0 15px;
+        }
+
+        .front {
+            border-radius: 0 15px 15px 0;
+            z-index: 2;
+        }
+
+        .cover-page {
+            padding: 0 !important;
+            position: relative;
+            overflow: hidden;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .cover-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            position: absolute;
+        }
+
+        .cover-overlay {
+            padding-top: 25px;
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.25);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .cover-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: 5rem;
+            color: #fff;
+            text-shadow: 3px 3px 10px rgba(0, 0, 0, 0.8);
+        }
+
+        .flipped {
+            transform: rotateY(-180deg);
+        }
+
+        p {
+            font-size: 1.05rem;
+            line-height: 1.7;
+            text-align: justify;
+            color: #3e2723;
+            margin: 0;
+        }
+
+        .page-num {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-weight: bold;
+            color: #a1887f;
+            font-size: 0.9rem;
+        }
+
+        .btn-nav {
+            margin-top: 30px;
+            display: flex;
+            gap: 20px;
+            z-index: 100;
+        }
+
+        .btn-custom {
+            border-radius: 30px;
+            padding: 12px 35px;
+            font-weight: bold;
+        }
     </style>
 </head>
+
 <body>
 
     <a href="lise.html" class="btn btn-outline-light position-absolute top-0 start-0 m-4">← Geri Dön</a>
 
     <div class="book-wrapper" id="wrapper">
         <div class="book-container">
-            
+
             <div id="p1" class="paper" style="z-index: 8;">
                 <div class="front cover-page">
                     <img src="img/tepegoz.jpg" class="cover-img">
-                    <div class="cover-overlay" style="align-items: flex-start; "><h1 class="cover-title" style="font-size: 3.5rem; text-align:center;">Basat'ın Tepegöz'ü Öldürmesi</h1></div>
+                    <div class="cover-overlay" style="align-items: flex-start; ">
+                        <h1 class="cover-title" style="font-size: 3.5rem; text-align:center;">Basat'ın Tepegöz'ü
+                            Öldürmesi</h1>
+                    </div>
                 </div>
                 <div class="back">
-                    <p>Günlerden bir gün, uygun bir yerde bir mevsim süresince konaklamak için Oğuz boyu çadırlarını kurmuştu. Her zamanki gibi Oğuz beyleri bir aradaydı. Gece olduğunda uyumaya çekildiler. O sırada Oğuz’a karşı olan yabancı bir grup, Oğuz boyunun üstüne geldi.</p>
+                    <p>Günlerden bir gün, uygun bir yerde bir mevsim süresince konaklamak için Oğuz boyu çadırlarını
+                        kurmuştu. Her zamanki gibi Oğuz beyleri bir aradaydı. Gece olduğunda uyumaya çekildiler. O
+                        sırada Oğuz’a karşı olan yabancı bir grup, Oğuz boyunun üstüne geldi.</p>
                     <div class="page-num">1</div>
                 </div>
             </div>
 
             <div id="p2" class="paper" style="z-index: 7;">
                 <div class="front">
-                    <p>Bir kargaşa oldu; Oğuz’un boyu aceleyle toplanıp oradan uzaklaştı. O kargaşa içinde kimsecikler, Aruz Koca’nın küçük oğlunun oracıkta düşüp kaldığını fark etmedi. Yeni yurtlarına vardıklarında bebeğin olmadığını fark ettiler ama iş işten geçmişti. Oğuz beyleri yeni yurtlarında yaşayadursun, biz haberi oğlancıktan verelim.</p>
+                    <p>Bir kargaşa oldu; Oğuz’un boyu aceleyle toplanıp oradan uzaklaştı. O kargaşa içinde kimsecikler,
+                        Aruz Koca’nın küçük oğlunun oracıkta düşüp kaldığını fark etmedi. Yeni yurtlarına vardıklarında
+                        bebeğin olmadığını fark ettiler ama iş işten geçmişti. Oğuz beyleri yeni yurtlarında
+                        yaşayadursun, biz haberi oğlancıktan verelim.</p>
                     <div class="page-num">2</div>
                 </div>
                 <div class="back">
-                    <p>Bizim oğlan, yani Aruz Koca’nın oğlancığı, ailesi uzaklaştıktan sonra bir süre oracıkta kalakaldı. Ama az sonra bir aslan ailesi onu buldu ve yuvalarına götürüp kendi yavrularıymış gibi besledi. Bir süre sonra Oğuz beyleri terk ettikleri topraklara döndüler. Çadırlarını kurdular ve yaşamaya başladılar.</p>
+                    <p>Bizim oğlan, yani Aruz Koca’nın oğlancığı, ailesi uzaklaştıktan sonra bir süre oracıkta
+                        kalakaldı. Ama az sonra bir aslan ailesi onu buldu ve yuvalarına götürüp kendi yavrularıymış
+                        gibi besledi. Bir süre sonra Oğuz beyleri terk ettikleri topraklara döndüler. Çadırlarını
+                        kurdular ve yaşamaya başladılar.</p>
                     <div class="page-num">3</div>
                 </div>
             </div>
 
             <div id="p3" class="paper" style="z-index: 6;">
                 <div class="front">
-                    <p>Günlerden bir gün, Aruz Koca’nın at çobanı nefes nefese beyinin yanına geldi: "Beyim, beyim! İlerideki ormanda aslanların arasında bir insan yavrusu vardır. Aslanlar gibi dört ayak üstünde yürür, yalpalar, naralar atar." Aruz Koca sevindi, içine bir umut düştü: "Kim bilir, bu oğlan belki de kaybolan oğlancığımdır." dedi.</p>
+                    <p>Günlerden bir gün, Aruz Koca’nın at çobanı nefes nefese beyinin yanına geldi: "Beyim, beyim!
+                        İlerideki ormanda aslanların arasında bir insan yavrusu vardır. Aslanlar gibi dört ayak üstünde
+                        yürür, yalpalar, naralar atar." Aruz Koca sevindi, içine bir umut düştü: "Kim bilir, bu oğlan
+                        belki de kaybolan oğlancığımdır." dedi.</p>
                     <div class="page-num">4</div>
                 </div>
                 <div class="back">
-                    <p>Beyler aslanların yuvasına gidip oğlancığı alıp getirdiler. Aruz Koca çok mutlu oldu, sofra kurdurttu. Ama bizim oğlan aslanlara alışık, ne yapsın? Duramadı, aslan yuvasına döndü. Aruz, oğlanı tekrar alıp getirdi. Ama oğlan kaç kez getirdilerse durmadı. Baktılar olacak gibi değil, hemen Dede Korkut'u çağırdılar.</p>
+                    <p>Beyler aslanların yuvasına gidip oğlancığı alıp getirdiler. Aruz Koca çok mutlu oldu, sofra
+                        kurdurttu. Ama bizim oğlan aslanlara alışık, ne yapsın? Duramadı, aslan yuvasına döndü. Aruz,
+                        oğlanı tekrar alıp getirdi. Ama oğlan kaç kez getirdilerse durmadı. Baktılar olacak gibi değil,
+                        hemen Dede Korkut'u çağırdılar.</p>
                     <div class="page-num">5</div>
                 </div>
             </div>
 
             <div id="p4" class="paper" style="z-index: 5;">
                 <div class="front">
-                    <p>Dede Korkut gelerek konuştu: "Ey oğul! Sen insansın, aslan değilsin. Bak sen de diğer yiğitler gibi at bin, ok at. Ağabeyinin adı Kıyan Selçuk'tur. Senin de adın Basat olsun. Adını ben verdim, yaşını Allah versin." dedi. Günler geçti, yine göç vakti geldi. Aruz Koca’nın çobanı Uzun Pınar denen bir pınara vardı.</p>
+                    <p>Dede Korkut gelerek konuştu: "Ey oğul! Sen insansın, aslan değilsin. Bak sen de diğer yiğitler
+                        gibi at bin, ok at. Ağabeyinin adı Kıyan Selçuk'tur. Senin de adın Basat olsun. Adını ben
+                        verdim, yaşını Allah versin." dedi. Günler geçti, yine göç vakti geldi. Aruz Koca’nın çobanı
+                        Uzun Pınar denen bir pınara vardı.</p>
                     <div class="page-num">6</div>
                 </div>
                 <div class="back">
-                    <p>O pınara periler konmuştu. Sarı Çoban peri kızının birini yakaladı ancak peri kaçtı. Giderken ona dedi ki: "Sarı Çoban, bende emanetin var. Bir yıl geçince gel al ama sen Oğuz’un başına büyük bir bela açtın." Aradan tam bir yıl geçti. Çoban yine o pınara geldiğinde, peri kızının yanında bir yaratık gördü.</p>
+                    <p>O pınara periler konmuştu. Sarı Çoban peri kızının birini yakaladı ancak peri kaçtı. Giderken ona
+                        dedi ki: "Sarı Çoban, bende emanetin var. Bir yıl geçince gel al ama sen Oğuz’un başına büyük
+                        bir bela açtın." Aradan tam bir yıl geçti. Çoban yine o pınara geldiğinde, peri kızının yanında
+                        bir yaratık gördü.</p>
                     <div class="page-num">7</div>
                 </div>
             </div>
 
             <div id="p5" class="paper" style="z-index: 4;">
                 <div class="front">
-                    <p>Peri kızı; "Alın size bir baş belası. Tüm Oğuz iline bu bela yeter!" dedi. Sarı Çoban dokundukça yaratık büyüdü. En sonunda içinden bedeni insana benzeyen ama kafasının üzerinde tek gözü olan bir canavar çıktı. Beyler ona Tepegöz adını verdiler. Tepegöz çok hızlı büyüdü, hırçınlaştı ve çocuklara zarar vermeye başladı.</p>
+                    <p>Peri kızı; "Alın size bir baş belası. Tüm Oğuz iline bu bela yeter!" dedi. Sarı Çoban dokundukça
+                        yaratık büyüdü. En sonunda içinden bedeni insana benzeyen ama kafasının üzerinde tek gözü olan
+                        bir canavar çıktı. Beyler ona Tepegöz adını verdiler. Tepegöz çok hızlı büyüdü, hırçınlaştı ve
+                        çocuklara zarar vermeye başladı.</p>
                     <div class="page-num">8</div>
                 </div>
                 <div class="back">
-                    <p>Aruz Koca Tepegöz’ü evinden kovdu. Tepegöz bir mağaraya yerleşti. Peri annesi parmağına sihirli bir yüzük geçirdi; bu yüzük onu koruyacaktı. Tepegöz Oğuz’a düşman oldu. Yollarına çıkıp zarar verdi; nice yiğitler başarılı olamadı. Son çare Dede Korkut Tepegöz’le pazarlığa oturdu: günde 500 koyun ve iki adam!</p>
+                    <p>Aruz Koca Tepegöz’ü evinden kovdu. Tepegöz bir mağaraya yerleşti. Peri annesi parmağına sihirli
+                        bir yüzük geçirdi; bu yüzük onu koruyacaktı. Tepegöz Oğuz’a düşman oldu. Yollarına çıkıp zarar
+                        verdi; nice yiğitler başarılı olamadı. Son çare Dede Korkut Tepegöz’le pazarlığa oturdu: günde
+                        500 koyun ve iki adam!</p>
                     <div class="page-num">9</div>
                 </div>
             </div>
 
             <div id="p6" class="paper" style="z-index: 3;">
                 <div class="front">
-                    <p>Tüm bunlar olurken Basat savaştaydı. Yurduna döndüğünde her şeyi öğrendi ve Tepegöz’ün karşısına çıktı. Tepegöz güneşlenirken Basat ona oklar attı ama oklar zarar vermedi. Tepegöz onu yakalayıp çizmesinin içine attı. Tepegöz uyuyunca Basat çizmeyi kesti ve Tepegöz’ün tek zayıf noktası olan gözüne hamle yaptı.</p>
+                    <p>Tüm bunlar olurken Basat savaştaydı. Yurduna döndüğünde her şeyi öğrendi ve Tepegöz’ün karşısına
+                        çıktı. Tepegöz güneşlenirken Basat ona oklar attı ama oklar zarar vermedi. Tepegöz onu yakalayıp
+                        çizmesinin içine attı. Tepegöz uyuyunca Basat çizmeyi kesti ve Tepegöz’ün tek zayıf noktası olan
+                        gözüne hamle yaptı.</p>
                     <div class="page-num">10</div>
                 </div>
                 <div class="back">
-                    <p>Tepegöz büyük bir acı duydu. Basat koyun postuna saklanarak kaçtı. Tepegöz, Basat'ı yüzükle ve hazineyle kandırmaya çalıştıysa da Basat kurtulmayı başardı. Tepegöz kardeş olduklarını söyleyip af diledi. Ama Basat, Oğuz iline bunca zarar veren Tepegöz’ü affetmedi ve mücadele ederek onu yendi.</p>
+                    <p>Tepegöz büyük bir acı duydu. Basat koyun postuna saklanarak kaçtı. Tepegöz, Basat'ı yüzükle ve
+                        hazineyle kandırmaya çalıştıysa da Basat kurtulmayı başardı. Tepegöz kardeş olduklarını söyleyip
+                        af diledi. Ama Basat, Oğuz iline bunca zarar veren Tepegöz’ü affetmedi ve mücadele ederek onu
+                        yendi.</p>
                     <div class="page-num">11</div>
                 </div>
             </div>
 
-             <div id="p7" class="paper" style="z-index: 2;">
+            <div id="p7" class="paper" style="z-index: 2;">
                 <div class="front">
-                    <p>Aruz Koca çok sevindi ve Dede Korkut’u çağırdı. Dede Korkut gelip dua etti; Oğuz’u kurtaran Basat’a övgüler düzdü: "Erllikle mücadele ettin, beyleri kurtardın. Kudretli Tanrı yüzünü ak etsin Basat. Ölüm vakti geldiği zaman arı imandan ayırmasın."</p>
+                    <p>Aruz Koca çok sevindi ve Dede Korkut’u çağırdı. Dede Korkut gelip dua etti; Oğuz’u kurtaran
+                        Basat’a övgüler düzdü: "Erllikle mücadele ettin, beyleri kurtardın. Kudretli Tanrı yüzünü ak
+                        etsin Basat. Ölüm vakti geldiği zaman arı imandan ayırmasın."</p>
                     <div class="page-num">12</div>
                 </div>
                 <div class="back">
-                    <p>"Günahını adı güzel Muhammed Mustafa’ya bağışlasın hanım hey!" diyerek destanı tamamladı. Oğuz ili bayram etti, Basat’ın yiğitliği dilden dile yayıldı. Hikayemiz burada sona erdi.</p>
+                    <p>"Günahını adı güzel Muhammed Mustafa’ya bağışlasın hanım hey!" diyerek destanı tamamladı. Oğuz
+                        ili bayram etti, Basat’ın yiğitliği dilden dile yayıldı. Hikayemiz burada sona erdi.</p>
                     <div class="page-num">13</div>
                 </div>
             </div>
@@ -142,24 +289,24 @@
         const total = papers.length;
 
         document.querySelector("#nextBtn").onclick = () => {
-            if(cur <= total) {
-                const paper = papers[cur-1];
+            if (cur <= total) {
+                const paper = papers[cur - 1];
                 paper.classList.add("flipped");
                 paper.style.zIndex = cur;
-                if(cur === 1) wrapper.style.transform = "translateX(225px)";
+                if (cur === 1) wrapper.style.transform = "translateX(225px)";
                 sayfaSesi.currentTime = 0;
-                sayfaSesi.play(); 
+                sayfaSesi.play();
                 cur++;
             }
         };
 
         document.querySelector("#prevBtn").onclick = () => {
-            if(cur > 1) {
+            if (cur > 1) {
                 cur--;
-                const paper = papers[cur-1];
+                const paper = papers[cur - 1];
                 paper.classList.remove("flipped");
                 paper.style.zIndex = total + 5 - cur;
-                if(cur === 1) wrapper.style.transform = "translateX(0px)";
+                if (cur === 1) wrapper.style.transform = "translateX(0px)";
                 sayfaSesi.currentTime = 0;
                 sayfaSesi.play();
             }
@@ -171,4 +318,5 @@
         };
     </script>
 </body>
+
 </html>
